@@ -134,6 +134,17 @@
               </div>
             </div>
 
+            <p style="font-size:0.84rem; color:var(--text-light); margin-bottom:6px;">
+              <strong>Quick Add Preset:</strong>
+            </p>
+            <div class="preset-chips">
+              <button type="button" class="chip-btn" data-preset-appliance="1.5 Ton Inverter AC|1200|6">+ AC (1.2kW)</button>
+              <button type="button" class="chip-btn" data-preset-appliance="Gaming PC|450|5">+ Gaming PC</button>
+              <button type="button" class="chip-btn" data-preset-appliance="Microwave Oven|1100|0.5">+ Microwave</button>
+              <button type="button" class="chip-btn" data-preset-appliance="Water Heater|2000|1.5">+ Water Heater</button>
+              <button type="button" class="chip-btn" data-preset-appliance="Washing Machine|500|1">+ Washer</button>
+              <button type="button" class="chip-btn" data-preset-appliance="EV Home Charger|7200|2">+ EV Charger</button>
+            </div>
             <p style="font-size:0.86rem; color:var(--text-light); margin-bottom:8px;">
               Columns: <strong>Appliance</strong> | <strong>Watts</strong> | <strong>Hours/day</strong> | <strong>Qty</strong>
             </p>
@@ -161,6 +172,8 @@
                   <span class="v" id="app-annual-est">—</span>
                 </div>
               </div>
+              <h3 style="margin-top:18px;">Cost Share by Appliance</h3>
+              <div class="bar-chart" id="app-bar-chart"></div>
               <div class="table-wrap" style="margin-top:16px;">
                 <table>
                   <thead>

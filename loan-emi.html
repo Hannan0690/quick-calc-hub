@@ -58,12 +58,14 @@
                 </select>
               </div>
               <div class="form-group">
-                <label for="emi-principal">Loan Amount (Principal)</label>
+                <label for="emi-principal">Loan Amount (Principal) <span class="label-val" id="emi-principal-lbl">50,000</span></label>
                 <input type="number" id="emi-principal" min="1" step="100" value="50000" required />
+                <input type="range" id="emi-principal-range" min="1000" max="500000" step="1000" value="50000" aria-label="Loan amount slider" />
               </div>
               <div class="form-group">
-                <label for="emi-rate">Annual Interest Rate (%)</label>
+                <label for="emi-rate">Annual Interest Rate (%) <span class="label-val" id="emi-rate-lbl">8.5%</span></label>
                 <input type="number" id="emi-rate" min="0" max="100" step="0.05" value="8.5" required />
+                <input type="range" id="emi-rate-range" min="0" max="30" step="0.1" value="8.5" aria-label="Interest rate slider" />
               </div>
               <div class="form-group">
                 <label for="emi-tenure">Loan Tenure</label>
@@ -74,6 +76,10 @@
                     <option value="months">Months</option>
                   </select>
                 </div>
+              </div>
+              <div class="form-group full">
+                <label for="emi-extra">Extra Monthly Payment (Payoff Accelerator) — optional</label>
+                <input type="number" id="emi-extra" min="0" step="25" value="0" placeholder="e.g., 200 to see how much interest you save" />
               </div>
             </div>
 
@@ -93,29 +99,24 @@
               <span class="status-badge status-info" id="emi-months-out">—</span>
             </div>
 
-            <div class="stats-grid">
-              <div class="stat-item">
-                <span class="k">Total Interest Payable</span>
-                <span class="v" id="emi-total-interest">—</span>
+            <div class="chart-split">
+              <div class="donut-wrap" id="emi-donut"></div>
+              <div class="stats-grid" style="grid-template-columns:1fr;">
+                <div class="stat-item">
+                  <span class="k">Total Interest Payable</span>
+                  <span class="v" id="emi-total-interest">—</span>
+                </div>
+                <div class="stat-item">
+                  <span class="k">Total Payment (P + I)</span>
+                  <span class="v" id="emi-total-payment">—</span>
+                </div>
               </div>
-              <div class="stat-item">
-                <span class="k">Total Payment (P + I)</span>
-                <span class="v" id="emi-total-payment">—</span>
-              </div>
-              <div class="stat-item">
-                <span class="k">Payment Frequency</span>
-                <span class="v">Monthly</span>
-              </div>
-            </div>
-
-            <div class="visual-bar" aria-hidden="true">
-              <div class="seg-a" id="emi-bar-principal" style="width:70%;"></div>
-              <div class="seg-b" id="emi-bar-interest" style="width:30%;"></div>
             </div>
             <div class="bar-legend">
               <span><span class="dot" style="background:var(--primary);"></span><span id="emi-legend-principal">Principal</span></span>
               <span><span class="dot" style="background:#f59e0b;"></span><span id="emi-legend-interest">Interest</span></span>
             </div>
+            <div class="savings-callout" id="emi-extra-callout" style="display:none;"></div>
 
             <h3 style="margin-top:20px;">Yearly Amortization Schedule</h3>
             <div class="table-wrap">

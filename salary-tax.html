@@ -108,34 +108,41 @@
               <span class="status-badge status-warn" id="tax-effective-rate">—</span>
             </div>
 
-            <div class="stats-grid">
-              <div class="stat-item">
-                <span class="k">Annual Gross</span>
-                <span class="v" id="tax-annual-gross">—</span>
+            <div class="chart-split">
+              <div class="donut-wrap" id="tax-donut"></div>
+              <div class="stats-grid" style="grid-template-columns:repeat(2, minmax(0, 1fr));">
+                <div class="stat-item">
+                  <span class="k">Annual Gross</span>
+                  <span class="v" id="tax-annual-gross">—</span>
+                </div>
+                <div class="stat-item">
+                  <span class="k">Annual Income Tax</span>
+                  <span class="v" id="tax-annual-tax">—</span>
+                </div>
+                <div class="stat-item">
+                  <span class="k">Other Deductions / Yr</span>
+                  <span class="v" id="tax-other-out">—</span>
+                </div>
+                <div class="stat-item">
+                  <span class="k">Annual Net Take-Home</span>
+                  <span class="v" id="tax-annual-net">—</span>
+                </div>
               </div>
-              <div class="stat-item">
-                <span class="k">Annual Income Tax</span>
-                <span class="v" id="tax-annual-tax">—</span>
-              </div>
-              <div class="stat-item">
-                <span class="k">Other Deductions / Yr</span>
-                <span class="v" id="tax-other-out">—</span>
-              </div>
-              <div class="stat-item">
-                <span class="k">Annual Net Take-Home</span>
-                <span class="v" id="tax-annual-net">—</span>
-              </div>
-            </div>
-
-            <div class="visual-bar" aria-hidden="true">
-              <div class="seg-c" id="tax-bar-net" style="width:72%;"></div>
-              <div class="seg-b" id="tax-bar-tax" style="width:20%;"></div>
-              <div class="seg-a" id="tax-bar-other" style="width:8%;"></div>
             </div>
             <div class="bar-legend">
               <span><span class="dot" style="background:var(--success);"></span>Net Take-Home</span>
               <span><span class="dot" style="background:#f59e0b;"></span>Income Tax</span>
               <span><span class="dot" style="background:var(--primary);"></span>Other Deductions</span>
+            </div>
+
+            <h3 style="margin-top:20px;">Pay Frequency Breakdown</h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Period</th><th>Gross</th><th>Tax &amp; Deductions</th><th>Net Pay</th></tr>
+                </thead>
+                <tbody id="tax-freq-body"></tbody>
+              </table>
             </div>
             <p class="result-note">Note: This tool provides a planning estimate. Actual taxes vary by state/province, filing status, allowances, and tax year.</p>
           </div>

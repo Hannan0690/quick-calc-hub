@@ -57,12 +57,14 @@
 
               <div id="bmi-metric-fields" style="display:contents;">
                 <div class="form-group">
-                  <label for="bmi-weight-kg">Weight (kg)</label>
+                  <label for="bmi-weight-kg">Weight (kg) <span class="label-val" id="bmi-weight-kg-lbl">70 kg</span></label>
                   <input type="number" id="bmi-weight-kg" step="0.1" min="1" value="70" placeholder="e.g., 70" />
+                  <input type="range" id="bmi-weight-kg-range" min="30" max="180" step="0.5" value="70" aria-label="Weight slider" />
                 </div>
                 <div class="form-group">
-                  <label for="bmi-height-cm">Height (cm)</label>
+                  <label for="bmi-height-cm">Height (cm) <span class="label-val" id="bmi-height-cm-lbl">175 cm</span></label>
                   <input type="number" id="bmi-height-cm" step="0.1" min="30" value="175" placeholder="e.g., 175" />
+                  <input type="range" id="bmi-height-cm-range" min="120" max="220" step="0.5" value="175" aria-label="Height slider" />
                 </div>
               </div>
 

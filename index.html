@@ -38,11 +38,18 @@
   <section class="hero">
     <div class="container">
       <span class="hero-badge">100% Free • No Sign-Up • Instant Results</span>
-      <h1>All-in-One Free Online Calculators</h1>
+      <h1>All-in-One <span class="hero-gradient-text">Free Online Calculators</span></h1>
       <p>Fast, accurate, mobile-friendly tools for health, dates, percentages, loans, take-home salary, and home electricity bills — all in one clean hub.</p>
       <div class="hero-search">
         <span class="hero-search-icon" aria-hidden="true">⌕</span>
         <input type="text" id="calc-search" placeholder="Search calculators (e.g., BMI, EMI, discount, tax, kWh)..." aria-label="Search calculators" />
+        <span class="search-kbd" title="Press / to search">/</span>
+      </div>
+      <div class="hero-stats">
+        <span>⚡ Instant Live Results</span>
+        <span>🌙 Dark &amp; Light Mode</span>
+        <span>🕒 Auto-Saved Local History</span>
+        <span>🔒 100% Private</span>
       </div>
     </div>
   </section>
@@ -51,16 +58,35 @@
     <!-- Top Responsive Ad Slot -->
     <div data-ad-slot-name="headerBanner"></div>
 
+    <section class="section" id="recent-history-section" style="display:none; padding-bottom:0;">
+      <div class="section-header">
+        <div>
+          <h2>Your Recent Calculations</h2>
+          <p>Saved privately on this device for quick reference.</p>
+        </div>
+      </div>
+      <div class="recent-grid" id="recent-history-grid"></div>
+    </section>
+
     <section class="section">
       <div class="section-header">
         <div>
           <h2>Popular Calculators</h2>
-          <p>Choose a tool below to calculate instantly with step-by-step breakdowns.</p>
+          <p>Choose a tool below to calculate instantly with visual charts &amp; breakdowns.</p>
         </div>
       </div>
 
+      <div class="filter-pills" role="tablist" aria-label="Filter calculators by category">
+        <button type="button" class="pill-btn active" data-filter="all">All Tools</button>
+        <button type="button" class="pill-btn" data-filter="health">Health</button>
+        <button type="button" class="pill-btn" data-filter="date">Date &amp; Time</button>
+        <button type="button" class="pill-btn" data-filter="math">Math</button>
+        <button type="button" class="pill-btn" data-filter="finance">Finance</button>
+        <button type="button" class="pill-btn" data-filter="utilities">Utilities</button>
+      </div>
+
       <div class="calc-grid" id="calc-grid">
-        <a class="calc-card" href="bmi.html">
+        <a class="calc-card" href="bmi.html" data-category="health">
           <div class="calc-card-top">
             <div class="calc-icon" aria-hidden="true">⚖</div>
             <span class="calc-tag">Health</span>
@@ -70,7 +96,7 @@
           <span class="calc-cta">Open calculator →</span>
         </a>
 
-        <a class="calc-card" href="age.html">
+        <a class="calc-card" href="age.html" data-category="date">
           <div class="calc-card-top">
             <div class="calc-icon" aria-hidden="true">📅</div>
             <span class="calc-tag">Date &amp; Time</span>
@@ -80,7 +106,7 @@
           <span class="calc-cta">Open calculator →</span>
         </a>
 
-        <a class="calc-card" href="percentage.html">
+        <a class="calc-card" href="percentage.html" data-category="math">
           <div class="calc-card-top">
             <div class="calc-icon" aria-hidden="true">%</div>
             <span class="calc-tag">Math</span>
@@ -90,7 +116,7 @@
           <span class="calc-cta">Open calculator →</span>
         </a>
 
-        <a class="calc-card" href="loan-emi.html">
+        <a class="calc-card" href="loan-emi.html" data-category="finance">
           <div class="calc-card-top">
             <div class="calc-icon" aria-hidden="true">🏦</div>
             <span class="calc-tag">Finance</span>
@@ -100,7 +126,7 @@
           <span class="calc-cta">Open calculator →</span>
         </a>
 
-        <a class="calc-card" href="salary-tax.html">
+        <a class="calc-card" href="salary-tax.html" data-category="finance">
           <div class="calc-card-top">
             <div class="calc-icon" aria-hidden="true">💼</div>
             <span class="calc-tag">Income</span>
@@ -110,7 +136,7 @@
           <span class="calc-cta">Open calculator →</span>
         </a>
 
-        <a class="calc-card" href="electricity-bill.html">
+        <a class="calc-card" href="electricity-bill.html" data-category="utilities">
           <div class="calc-card-top">
             <div class="calc-icon" aria-hidden="true">⚡</div>
             <span class="calc-tag">Utilities</span>
