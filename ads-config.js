@@ -15,8 +15,8 @@
 window.ADSENSE_CONFIG = {
   enabled: false,
   clientId: "ca-pub-XXXXXXXXXXXXXXXX",
-  siteUrl: "https://hannan0690.github.io/quick-calc-hub",
-  contactEmail: "hello@yourdomain.com",
+  siteUrl: "https://easycalctools.site",
+  contactEmail: "hello@easycalctools.site",
   siteName: "Quick Calc Hub",
   lastUpdated: "December 2026",
   slots: {

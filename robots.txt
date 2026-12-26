@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 
 # Update the domain below to match your live website
-Sitemap: https://hannan0690.github.io/quick-calc-hub/sitemap.xml
+Sitemap: https://easycalctools.site/sitemap.xml
