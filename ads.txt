@@ -1,0 +1,5 @@
+# Google AdSense ads.txt
+# Replace pub-XXXXXXXXXXXXXXXX with your real Google AdSense Publisher ID
+# (drop the "ca-" prefix here) before deploying to your live domain.
+#
+# google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0

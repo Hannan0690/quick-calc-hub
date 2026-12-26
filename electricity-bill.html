@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Electricity Bill Calculator — kWh Cost &amp; Appliance Estimator | Quick Calc Hub</title>
+  <meta name="description" content="Calculate your monthly electricity bill from meter units (kWh) or estimate power usage appliance by appliance (AC, fan, fridge, LED lights, TV)." />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="ads-config.js" defer></script>
+  <script src="common.js" defer></script>
+  <script src="calculators.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">∑</span>
+        <span>Quick Calc Hub<span class="brand-sub">Free Everyday Calculators</span></span>
+      </a>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="bmi.html">BMI</a>
+        <a href="age.html">Age</a>
+        <a href="percentage.html">Percentage</a>
+        <a href="loan-emi.html">Loan &amp; EMI</a>
+        <a href="salary-tax.html">Salary &amp; Tax</a>
+        <a href="electricity-bill.html" class="active">Electricity</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="index.html">Home</a> / <span>Electricity Bill Calculator</span>
+    </div>
+
+    <div class="page-title-block">
+      <h1>Electricity Bill Calculator</h1>
+      <p>Estimate your monthly power bill using your meter reading (kWh) or calculate consumption appliance by appliance.</p>
+    </div>
+
+    <div data-ad-slot-name="headerBanner"></div>
+
+    <div class="page-layout">
+      <div>
+        <section class="card">
+          <div class="tabs" data-tab-group="electricity">
+            <button type="button" class="tab-btn active" data-tab="elec-tab-quick">Quick Bill (from kWh)</button>
+            <button type="button" class="tab-btn" data-tab="elec-tab-apps">Appliance Estimator</button>
+          </div>
+
+          <!-- Quick Bill Tab -->
+          <div id="elec-tab-quick" class="tab-panel active">
+            <form id="elec-quick-form">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="elec-currency">Currency</label>
+                  <select id="elec-currency">
+                    <option value="$">USD ($)</option>
+                    <option value="€">EUR (€)</option>
+                    <option value="£">GBP (£)</option>
+                    <option value="₹">INR (₹)</option>
+                    <option value="PKR ">PKR</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="elec-kwh">Units Consumed (kWh)</label>
+                  <input type="number" id="elec-kwh" min="0" step="1" value="450" required />
+                </div>
+                <div class="form-group">
+                  <label for="elec-rate">Cost per Unit (per kWh)</label>
+                  <input type="number" id="elec-rate" min="0" step="0.001" value="0.16" required />
+                </div>
+                <div class="form-group">
+                  <label for="elec-fixed">Fixed Meter / Service Charge</label>
+                  <input type="number" id="elec-fixed" min="0" step="0.1" value="12" />
+                </div>
+                <div class="form-group full">
+                  <label for="elec-tax">Tax / Surcharge (%) — optional</label>
+                  <input type="number" id="elec-tax" min="0" step="0.1" value="5" />
+                </div>
+              </div>
+              <div class="btn-row">
+                <button type="submit" class="btn btn-primary">Calculate Bill</button>
+              </div>
+              <div id="elec-error" class="error-msg hidden"></div>
+            </form>
+
+            <div id="elec-result" class="result-box hidden" aria-live="polite">
+              <div class="result-label">Estimated Monthly Bill</div>
+              <div class="result-big" id="elec-total">—</div>
+              <div class="stats-grid" style="margin-top:14px;">
+                <div class="stat-item">
+                  <span class="k">Energy Cost</span>
+                  <span class="v" id="elec-energy-cost">—</span>
+                </div>
+                <div class="stat-item">
+                  <span class="k">Fixed Charge</span>
+                  <span class="v" id="elec-fixed-out">—</span>
+                </div>
+                <div class="stat-item">
+                  <span class="k">Taxes / Surcharges</span>
+                  <span class="v" id="elec-tax-out">—</span>
+                </div>
+                <div class="stat-item">
+                  <span class="k">Avg Cost / Day (30d)</span>
+                  <span class="v" id="elec-daily-avg">—</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Appliance Estimator Tab -->
+          <div id="elec-tab-apps" class="tab-panel">
+            <div class="form-grid" style="margin-bottom:16px;">
+              <div class="form-group">
+                <label for="app-currency">Currency</label>
+                <select id="app-currency">
+                  <option value="$">USD ($)</option>
+                  <option value="€">EUR (€)</option>
+                  <option value="£">GBP (£)</option>
+                  <option value="₹">INR (₹)</option>
+                  <option value="PKR ">PKR</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="app-rate">Cost per kWh</label>
+                <input type="number" id="app-rate" min="0" step="0.001" value="0.16" />
+              </div>
+              <div class="form-group">
+                <label for="app-days">Billing Days</label>
+                <input type="number" id="app-days" min="1" max="365" value="30" />
+              </div>
+            </div>
+
+            <p style="font-size:0.86rem; color:var(--text-light); margin-bottom:8px;">
+              Columns: <strong>Appliance</strong> | <strong>Watts</strong> | <strong>Hours/day</strong> | <strong>Qty</strong>
+            </p>
+            <div id="appliance-list"></div>
+
+            <div class="btn-row">
+              <button type="button" id="add-appliance-btn" class="btn btn-secondary">+ Add Appliance</button>
+              <button type="button" id="calc-appliances-btn" class="btn btn-primary">Estimate Total Bill</button>
+            </div>
+
+            <div id="app-result" class="result-box hidden" aria-live="polite">
+              <div class="result-label">Estimated Period Cost</div>
+              <div class="result-big" id="app-total-cost">—</div>
+              <div class="stats-grid" style="margin-top:14px;">
+                <div class="stat-item">
+                  <span class="k">Daily Usage</span>
+                  <span class="v" id="app-daily-kwh">—</span>
+                </div>
+                <div class="stat-item">
+                  <span class="k">Period Usage</span>
+                  <span class="v" id="app-monthly-kwh">—</span>
+                </div>
+                <div class="stat-item">
+                  <span class="k">Annual Estimate</span>
+                  <span class="v" id="app-annual-est">—</span>
+                </div>
+              </div>
+              <div class="table-wrap" style="margin-top:16px;">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Appliance</th>
+                      <th>Load</th>
+                      <th>Usage</th>
+                      <th>Units</th>
+                      <th>Cost</th>
+                    </tr>
+                  </thead>
+                  <tbody id="app-breakdown-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div data-ad-slot-name="inContent"></div>
+
+        <article class="card">
+          <h2>How Electricity Consumption Is Calculated</h2>
+          <p>Electricity utilities bill you by the <strong>kilowatt-hour (kWh)</strong>, often called a "unit." Running a 1,000-watt appliance for 1 hour consumes exactly 1 kWh.</p>
+          <div class="formula-box">
+            Daily kWh = (Watts × Hours per Day × Quantity) ÷ 1,000<br />
+            Monthly Bill = (Total kWh × Rate per kWh) + Fixed Charges + Taxes
+          </div>
+          <h3>Easy Ways to Lower Your Monthly Bill</h3>
+          <ul>
+            <li>Set air conditioners to <strong>24–26 °C (75–78 °F)</strong> and clean filters monthly.</li>
+            <li>Swap old incandescent or CFL bulbs for energy-efficient <strong>LED lighting</strong>.</li>
+            <li>Use a smart power strip to cut standby ("vampire") draw from TVs, consoles, and chargers.</li>
+            <li>Run washing machines and dishwashers with full loads during off-peak tariff hours if offered by your utility.</li>
+          </ul>
+        </article>
+      </div>
+
+      <aside class="sidebar">
+        <div data-ad-slot-name="sidebar"></div>
+        <div class="sidebar-card">
+          <h3>Other Calculators</h3>
+          <ul class="sidebar-links">
+            <li><a href="bmi.html">BMI Calculator <span>→</span></a></li>
+            <li><a href="age.html">Age Calculator <span>→</span></a></li>
+            <li><a href="percentage.html">Percentage Calculator <span>→</span></a></li>
+            <li><a href="loan-emi.html">Loan &amp; EMI Calculator <span>→</span></a></li>
+            <li><a href="salary-tax.html">Salary &amp; Tax Calculator <span>→</span></a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+
+    <div data-ad-slot-name="footerBanner"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>Quick Calc Hub</h4>
+          <p>Free, accurate online calculators for everyday health, math, finance, and utility estimates.</p>
+        </div>
+        <div>
+          <h4>Calculators</h4>
+          <ul class="footer-links">
+            <li><a href="bmi.html">BMI Calculator</a></li>
+            <li><a href="age.html">Age Calculator</a></li>
+            <li><a href="percentage.html">Percentage Calculator</a></li>
+            <li><a href="loan-emi.html">Loan &amp; EMI Calculator</a></li>
+            <li><a href="salary-tax.html">Salary &amp; Tax Calculator</a></li>
+            <li><a href="electricity-bill.html">Electricity Bill Calculator</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Company &amp; Legal</h4>
+          <ul class="footer-links">
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="terms.html">Terms of Service</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-current-year>2026</span> Quick Calc Hub. All rights reserved.</span>
+        <span>Utility bills may include tiered slabs — enter your effective average rate per kWh.</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

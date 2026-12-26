@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us | Quick Calc Hub</title>
+  <meta name="description" content="Contact Quick Calc Hub for feedback, calculator suggestions, bug reports, or business inquiries." />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="ads-config.js" defer></script>
+  <script src="common.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">∑</span>
+        <span>Quick Calc Hub<span class="brand-sub">Free Everyday Calculators</span></span>
+      </a>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="bmi.html">BMI</a>
+        <a href="age.html">Age</a>
+        <a href="percentage.html">Percentage</a>
+        <a href="loan-emi.html">Loan &amp; EMI</a>
+        <a href="salary-tax.html">Salary &amp; Tax</a>
+        <a href="electricity-bill.html">Electricity</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" style="max-width:860px; padding-top:24px; padding-bottom:40px;">
+    <div class="breadcrumb"><a href="index.html">Home</a> / <span>Contact Us</span></div>
+    <article class="card">
+      <h1>Contact Us</h1>
+      <p>Have a question, found a calculation issue, or want to suggest a new calculator? We'd love to hear from you.</p>
+      <div class="info-banner">
+        <strong>Direct Email:</strong> <a data-contact-email href="mailto:hello@yourdomain.com">hello@yourdomain.com</a><br />
+        <small>Tip for site owner: update <code>contactEmail</code> in <code>ads-config.js</code> with your real inbox.</small>
+      </div>
+      <form id="contact-form" onsubmit="event.preventDefault(); document.getElementById('contact-sent').classList.remove('hidden');">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="c-name">Your Name</label>
+            <input type="text" id="c-name" placeholder="Jane Doe" required />
+          </div>
+          <div class="form-group">
+            <label for="c-email">Email Address</label>
+            <input type="email" id="c-email" placeholder="jane@example.com" required />
+          </div>
+          <div class="form-group full">
+            <label for="c-subject">Subject</label>
+            <input type="text" id="c-subject" placeholder="Calculator suggestion / Feedback" required />
+          </div>
+          <div class="form-group full">
+            <label for="c-msg">Message</label>
+            <textarea id="c-msg" rows="5" placeholder="Write your message here..." required></textarea>
+          </div>
+        </div>
+        <div class="btn-row">
+          <button type="submit" class="btn btn-primary">Send Message</button>
+        </div>
+        <div id="contact-sent" class="result-box hidden" role="status">
+          <strong>Thank you!</strong> This demo form is client-side only. To receive live submissions after hosting, connect it to a free form endpoint (such as Formspree, Netlify Forms, or your own backend) or ask visitors to email <a data-contact-email href="mailto:hello@yourdomain.com">hello@yourdomain.com</a>.
+        </div>
+      </form>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>© <span data-current-year>2026</span> Quick Calc Hub. All rights reserved.</span>
+        <span><a href="about.html" style="color:#cbd5e1;">About</a> • <a href="privacy.html" style="color:#cbd5e1;">Privacy</a> • <a href="terms.html" style="color:#cbd5e1;">Terms</a></span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

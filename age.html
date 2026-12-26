@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Age Calculator — Exact Age in Years, Months, Days | Quick Calc Hub</title>
+  <meta name="description" content="Calculate your exact age in years, months, days, weeks, and hours. Find the day of the week you were born and the countdown to your next birthday." />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="ads-config.js" defer></script>
+  <script src="common.js" defer></script>
+  <script src="calculators.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">∑</span>
+        <span>Quick Calc Hub<span class="brand-sub">Free Everyday Calculators</span></span>
+      </a>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="bmi.html">BMI</a>
+        <a href="age.html" class="active">Age</a>
+        <a href="percentage.html">Percentage</a>
+        <a href="loan-emi.html">Loan &amp; EMI</a>
+        <a href="salary-tax.html">Salary &amp; Tax</a>
+        <a href="electricity-bill.html">Electricity</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="index.html">Home</a> / <span>Age Calculator</span>
+    </div>
+
+    <div class="page-title-block">
+      <h1>Age Calculator</h1>
+      <p>Find your exact chronological age between two dates — down to total months, weeks, days, hours, and your next birthday.</p>
+    </div>
+
+    <div data-ad-slot-name="headerBanner"></div>
+
+    <div class="page-layout">
+      <div>
+        <section class="card">
+          <form id="age-form">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="age-dob">Date of Birth</label>
+                <input type="date" id="age-dob" value="1998-06-15" required />
+              </div>
+              <div class="form-group">
+                <label for="age-as-of">Calculate Age As Of</label>
+                <input type="date" id="age-as-of" required />
+              </div>
+            </div>
+            <div class="btn-row">
+              <button type="submit" class="btn btn-primary">Calculate Age</button>
+              <button type="button" id="age-reset" class="btn btn-secondary">Reset</button>
+            </div>
+            <div id="age-error" class="error-msg hidden" role="alert"></div>
+          </form>
+
+          <div id="age-result" class="result-box hidden" aria-live="polite">
+            <div class="result-headline">
+              <div>
+                <div class="result-label">Exact Age</div>
+                <div class="result-big" id="age-headline">—</div>
+              </div>
+              <span class="status-badge status-info" id="age-born-day">—</span>
+            </div>
+
+            <div class="stats-grid">
+              <div class="stat-item">
+                <span class="k">Total Months</span>
+                <span class="v" id="age-total-months">—</span>
+              </div>
+              <div class="stat-item">
+                <span class="k">Total Weeks</span>
+                <span class="v" id="age-total-weeks">—</span>
+              </div>
+              <div class="stat-item">
+                <span class="k">Total Days</span>
+                <span class="v" id="age-total-days">—</span>
+              </div>
+              <div class="stat-item">
+                <span class="k">Total Hours (approx.)</span>
+                <span class="v" id="age-total-hours">—</span>
+              </div>
+              <div class="stat-item">
+                <span class="k">Next Birthday In</span>
+                <span class="v" id="age-next-bday">—</span>
+              </div>
+              <div class="stat-item">
+                <span class="k">Next Birthday Date</span>
+                <span class="v" id="age-next-date" style="font-size:0.9rem;">—</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div data-ad-slot-name="inContent"></div>
+
+        <article class="card">
+          <h2>How Exact Age Is Calculated</h2>
+          <p>Most Western countries calculate age using the calendar system: a person's age increases by 1 on each birthday. Because months have between 28 and 31 days and leap years add February 29 every four years, subtracting dates manually can be error-prone.</p>
+          <p>This calculator properly borrows days from the preceding month when the target day is earlier in the month than the birth day, ensuring exact years, months, and days across leap years and month lengths.</p>
+
+          <h3>Common Uses for an Age Calculator</h3>
+          <ul>
+            <li>Checking eligibility dates for school admissions, exams, or government forms</li>
+            <li>Calculating work tenure, project duration, or contract length</li>
+            <li>Finding the exact day of the week someone was born</li>
+            <li>Counting down days until a birthday, wedding, or anniversary</li>
+          </ul>
+
+          <h3>Frequently Asked Questions</h3>
+          <details class="faq-item">
+            <summary>Does this account for leap years?</summary>
+            <p>Yes. JavaScript's calendar date engine automatically includes February 29 for every leap year in your total days and exact month/day calculation.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Can I calculate the age difference between two events?</summary>
+            <p>Yes — simply enter the earlier date as the Date of Birth and the later date in the "Calculate Age As Of" field to find the exact time span between any two dates.</p>
+          </details>
+        </article>
+      </div>
+
+      <aside class="sidebar">
+        <div data-ad-slot-name="sidebar"></div>
+        <div class="sidebar-card">
+          <h3>Other Calculators</h3>
+          <ul class="sidebar-links">
+            <li><a href="bmi.html">BMI Calculator <span>→</span></a></li>
+            <li><a href="percentage.html">Percentage Calculator <span>→</span></a></li>
+            <li><a href="loan-emi.html">Loan &amp; EMI Calculator <span>→</span></a></li>
+            <li><a href="salary-tax.html">Salary &amp; Tax Calculator <span>→</span></a></li>
+            <li><a href="electricity-bill.html">Electricity Bill Calculator <span>→</span></a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+
+    <div data-ad-slot-name="footerBanner"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>Quick Calc Hub</h4>
+          <p>Free, accurate online calculators for everyday health, math, finance, and utility estimates.</p>
+        </div>
+        <div>
+          <h4>Calculators</h4>
+          <ul class="footer-links">
+            <li><a href="bmi.html">BMI Calculator</a></li>
+            <li><a href="age.html">Age Calculator</a></li>
+            <li><a href="percentage.html">Percentage Calculator</a></li>
+            <li><a href="loan-emi.html">Loan &amp; EMI Calculator</a></li>
+            <li><a href="salary-tax.html">Salary &amp; Tax Calculator</a></li>
+            <li><a href="electricity-bill.html">Electricity Bill Calculator</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Company &amp; Legal</h4>
+          <ul class="footer-links">
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="terms.html">Terms of Service</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-current-year>2026</span> Quick Calc Hub. All rights reserved.</span>
+        <span>Fast, private browser-based calculations.</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

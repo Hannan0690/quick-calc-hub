@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Percentage Calculator — % Change, Ratio &amp; Discounts | Quick Calc Hub</title>
+  <meta name="description" content="Free 4-in-1 percentage calculator. Calculate X% of Y, find what percent X is of Y, percentage increase/decrease, and final sale price after discount &amp; tax." />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="ads-config.js" defer></script>
+  <script src="common.js" defer></script>
+  <script src="calculators.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">∑</span>
+        <span>Quick Calc Hub<span class="brand-sub">Free Everyday Calculators</span></span>
+      </a>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="bmi.html">BMI</a>
+        <a href="age.html">Age</a>
+        <a href="percentage.html" class="active">Percentage</a>
+        <a href="loan-emi.html">Loan &amp; EMI</a>
+        <a href="salary-tax.html">Salary &amp; Tax</a>
+        <a href="electricity-bill.html">Electricity</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="index.html">Home</a> / <span>Percentage Calculator</span>
+    </div>
+
+    <div class="page-title-block">
+      <h1>Percentage Calculator</h1>
+      <p>Four essential percentage tools in one place: percent of a number, percentage ratio, percentage change, and shopping discounts.</p>
+    </div>
+
+    <div data-ad-slot-name="headerBanner"></div>
+
+    <div class="page-layout">
+      <div>
+        <section class="card">
+          <div class="tabs" data-tab-group="percentage">
+            <button type="button" class="tab-btn active" data-tab="pct-tab-1">X% of Y</button>
+            <button type="button" class="tab-btn" data-tab="pct-tab-2">X is ?% of Y</button>
+            <button type="button" class="tab-btn" data-tab="pct-tab-3">% Change</button>
+            <button type="button" class="tab-btn" data-tab="pct-tab-4">Discount</button>
+          </div>
+
+          <!-- Tab 1 -->
+          <div id="pct-tab-1" class="tab-panel active">
+            <form id="pct-form-1">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="pct1-x">Percentage (%)</label>
+                  <input type="number" id="pct1-x" step="any" value="15" required />
+                </div>
+                <div class="form-group">
+                  <label for="pct1-y">Of Number</label>
+                  <input type="number" id="pct1-y" step="any" value="240" required />
+                </div>
+              </div>
+              <div class="btn-row">
+                <button type="submit" class="btn btn-primary">Calculate</button>
+              </div>
+            </form>
+            <div id="pct1-result" class="result-box hidden" aria-live="polite">
+              <div class="result-label">Result</div>
+              <div class="result-big" id="pct1-val">—</div>
+              <p class="result-note" id="pct1-explain"></p>
+            </div>
+          </div>
+
+          <!-- Tab 2 -->
+          <div id="pct-tab-2" class="tab-panel">
+            <form id="pct-form-2">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="pct2-x">Part Value (X)</label>
+                  <input type="number" id="pct2-x" step="any" value="45" required />
+                </div>
+                <div class="form-group">
+                  <label for="pct2-y">Whole Value (Y)</label>
+                  <input type="number" id="pct2-y" step="any" value="180" required />
+                </div>
+              </div>
+              <div class="btn-row">
+                <button type="submit" class="btn btn-primary">Calculate</button>
+              </div>
+              <div id="pct2-error" class="error-msg hidden"></div>
+            </form>
+            <div id="pct2-result" class="result-box hidden" aria-live="polite">
+              <div class="result-label">Percentage</div>
+              <div class="result-big" id="pct2-val">—</div>
+              <p class="result-note" id="pct2-explain"></p>
+            </div>
+          </div>
+
+          <!-- Tab 3 -->
+          <div id="pct-tab-3" class="tab-panel">
+            <form id="pct-form-3">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="pct3-old">Starting Value</label>
+                  <input type="number" id="pct3-old" step="any" value="500" required />
+                </div>
+                <div class="form-group">
+                  <label for="pct3-new">New Value</label>
+                  <input type="number" id="pct3-new" step="any" value="625" required />
+                </div>
+              </div>
+              <div class="btn-row">
+                <button type="submit" class="btn btn-primary">Calculate Change</button>
+              </div>
+              <div id="pct3-error" class="error-msg hidden"></div>
+            </form>
+            <div id="pct3-result" class="result-box hidden" aria-live="polite">
+              <div class="result-headline">
+                <div>
+                  <div class="result-label">Percentage Change</div>
+                  <div class="result-big" id="pct3-val">—</div>
+                </div>
+                <span class="status-badge status-good" id="pct3-badge">Increase</span>
+              </div>
+              <div class="stat-item">
+                <span class="k">Absolute Difference</span>
+                <span class="v" id="pct3-diff">—</span>
+              </div>
+              <p class="result-note" id="pct3-explain"></p>
+            </div>
+          </div>
+
+          <!-- Tab 4 -->
+          <div id="pct-tab-4" class="tab-panel">
+            <form id="pct-form-4">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="pct4-price">Original Price ($)</label>
+                  <input type="number" id="pct4-price" step="0.01" min="0" value="120" required />
+                </div>
+                <div class="form-group">
+                  <label for="pct4-disc">Discount (%)</label>
+                  <input type="number" id="pct4-disc" step="0.1" min="0" value="25" required />
+                </div>
+                <div class="form-group full">
+                  <label for="pct4-tax">Sales Tax (%) — optional</label>
+                  <input type="number" id="pct4-tax" step="0.1" min="0" value="0" />
+                </div>
+              </div>
+              <div class="btn-row">
+                <button type="submit" class="btn btn-primary">Calculate Final Price</button>
+              </div>
+            </form>
+            <div id="pct4-result" class="result-box hidden" aria-live="polite">
+              <div class="result-label">Final Price to Pay</div>
+              <div class="result-big" id="pct4-val">—</div>
+              <div class="stats-grid" style="margin-top:14px;">
+                <div class="stat-item">
+                  <span class="k">You Save</span>
+                  <span class="v" id="pct4-savings">—</span>
+                </div>
+                <div class="stat-item">
+                  <span class="k">Price After Discount</span>
+                  <span class="v" id="pct4-subtotal">—</span>
+                </div>
+                <div class="stat-item">
+                  <span class="k">Sales Tax Added</span>
+                  <span class="v" id="pct4-tax-amt">—</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div data-ad-slot-name="inContent"></div>
+
+        <article class="card">
+          <h2>Percentage Formulas Explained</h2>
+          <p>The word <em>percent</em> literally means "per hundred." Percentages are used every day for tips, grades, interest rates, sales discounts, and financial growth.</p>
+          <div class="formula-box">
+            X% of Y = (X ÷ 100) × Y<br />
+            What % is X of Y = (X ÷ Y) × 100<br />
+            % Change = ((New − Old) ÷ |Old|) × 100<br />
+            Discounted Price = Original × (1 − Discount ÷ 100)
+          </div>
+          <h3>Quick Mental Math Tips</h3>
+          <ul>
+            <li><strong>10% of any number:</strong> move the decimal point one place left (10% of 240 = 24).</li>
+            <li><strong>5% of any number:</strong> take half of 10% (5% of 240 = 12).</li>
+            <li><strong>15% tip:</strong> add 10% and 5% together (24 + 12 = 36).</li>
+          </ul>
+        </article>
+      </div>
+
+      <aside class="sidebar">
+        <div data-ad-slot-name="sidebar"></div>
+        <div class="sidebar-card">
+          <h3>Other Calculators</h3>
+          <ul class="sidebar-links">
+            <li><a href="bmi.html">BMI Calculator <span>→</span></a></li>
+            <li><a href="age.html">Age Calculator <span>→</span></a></li>
+            <li><a href="loan-emi.html">Loan &amp; EMI Calculator <span>→</span></a></li>
+            <li><a href="salary-tax.html">Salary &amp; Tax Calculator <span>→</span></a></li>
+            <li><a href="electricity-bill.html">Electricity Bill Calculator <span>→</span></a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+
+    <div data-ad-slot-name="footerBanner"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>Quick Calc Hub</h4>
+          <p>Free, accurate online calculators for everyday health, math, finance, and utility estimates.</p>
+        </div>
+        <div>
+          <h4>Calculators</h4>
+          <ul class="footer-links">
+            <li><a href="bmi.html">BMI Calculator</a></li>
+            <li><a href="age.html">Age Calculator</a></li>
+            <li><a href="percentage.html">Percentage Calculator</a></li>
+            <li><a href="loan-emi.html">Loan &amp; EMI Calculator</a></li>
+            <li><a href="salary-tax.html">Salary &amp; Tax Calculator</a></li>
+            <li><a href="electricity-bill.html">Electricity Bill Calculator</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Company &amp; Legal</h4>
+          <ul class="footer-links">
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="terms.html">Terms of Service</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-current-year>2026</span> Quick Calc Hub. All rights reserved.</span>
+        <span>Fast, private browser-based calculations.</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

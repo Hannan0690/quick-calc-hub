@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quick Calc Hub — Free Online Calculators for BMI, Loans, Salary &amp; More</title>
+  <meta name="description" content="Free, fast, and accurate online calculators for BMI, age, percentages, loan EMI, salary &amp; tax, and electricity bills. No sign-up required." />
+  <meta property="og:title" content="Quick Calc Hub — All-in-One Free Online Calculators" />
+  <meta property="og:description" content="Instant, mobile-friendly calculators for everyday health, math, finance, and utility planning." />
+  <meta property="og:type" content="website" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="ads-config.js" defer></script>
+  <script src="common.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">∑</span>
+        <span>
+          Quick Calc Hub
+          <span class="brand-sub">Free Everyday Calculators</span>
+        </span>
+      </a>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="index.html" class="active">Home</a>
+        <a href="bmi.html">BMI</a>
+        <a href="age.html">Age</a>
+        <a href="percentage.html">Percentage</a>
+        <a href="loan-emi.html">Loan &amp; EMI</a>
+        <a href="salary-tax.html">Salary &amp; Tax</a>
+        <a href="electricity-bill.html">Electricity</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <span class="hero-badge">100% Free • No Sign-Up • Instant Results</span>
+      <h1>All-in-One Free Online Calculators</h1>
+      <p>Fast, accurate, mobile-friendly tools for health, dates, percentages, loans, take-home salary, and home electricity bills — all in one clean hub.</p>
+      <div class="hero-search">
+        <span class="hero-search-icon" aria-hidden="true">⌕</span>
+        <input type="text" id="calc-search" placeholder="Search calculators (e.g., BMI, EMI, discount, tax, kWh)..." aria-label="Search calculators" />
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <!-- Top Responsive Ad Slot -->
+    <div data-ad-slot-name="headerBanner"></div>
+
+    <section class="section">
+      <div class="section-header">
+        <div>
+          <h2>Popular Calculators</h2>
+          <p>Choose a tool below to calculate instantly with step-by-step breakdowns.</p>
+        </div>
+      </div>
+
+      <div class="calc-grid" id="calc-grid">
+        <a class="calc-card" href="bmi.html">
+          <div class="calc-card-top">
+            <div class="calc-icon" aria-hidden="true">⚖</div>
+            <span class="calc-tag">Health</span>
+          </div>
+          <h3>BMI Calculator</h3>
+          <p>Calculate your Body Mass Index in metric (kg/cm) or imperial (lb/ft-in) units, view your category, and see your healthy weight range.</p>
+          <span class="calc-cta">Open calculator →</span>
+        </a>
+
+        <a class="calc-card" href="age.html">
+          <div class="calc-card-top">
+            <div class="calc-icon" aria-hidden="true">📅</div>
+            <span class="calc-tag">Date &amp; Time</span>
+          </div>
+          <h3>Age Calculator</h3>
+          <p>Find your exact age in years, months, and days, total weeks and hours lived, day of birth, and countdown to your next birthday.</p>
+          <span class="calc-cta">Open calculator →</span>
+        </a>
+
+        <a class="calc-card" href="percentage.html">
+          <div class="calc-card-top">
+            <div class="calc-icon" aria-hidden="true">%</div>
+            <span class="calc-tag">Math</span>
+          </div>
+          <h3>Percentage Calculator</h3>
+          <p>Solve X% of Y, find what percent one number is of another, calculate percentage increase/decrease, and compute shopping discounts.</p>
+          <span class="calc-cta">Open calculator →</span>
+        </a>
+
+        <a class="calc-card" href="loan-emi.html">
+          <div class="calc-card-top">
+            <div class="calc-icon" aria-hidden="true">🏦</div>
+            <span class="calc-tag">Finance</span>
+          </div>
+          <h3>Loan &amp; EMI Calculator</h3>
+          <p>Estimate monthly EMI, total interest, and total repayment for home, car, or personal loans with a yearly amortization table.</p>
+          <span class="calc-cta">Open calculator →</span>
+        </a>
+
+        <a class="calc-card" href="salary-tax.html">
+          <div class="calc-card-top">
+            <div class="calc-icon" aria-hidden="true">💼</div>
+            <span class="calc-tag">Income</span>
+          </div>
+          <h3>Salary &amp; Tax Calculator</h3>
+          <p>Convert gross salary into monthly and annual take-home pay using progressive tax brackets or a custom effective tax rate.</p>
+          <span class="calc-cta">Open calculator →</span>
+        </a>
+
+        <a class="calc-card" href="electricity-bill.html">
+          <div class="calc-card-top">
+            <div class="calc-icon" aria-hidden="true">⚡</div>
+            <span class="calc-tag">Utilities</span>
+          </div>
+          <h3>Electricity Bill Calculator</h3>
+          <p>Calculate monthly power costs from kWh meter units or estimate usage appliance by appliance (AC, fan, fridge, LED lights, and more).</p>
+          <span class="calc-cta">Open calculator →</span>
+        </a>
+      </div>
+
+      <p id="search-empty" style="display:none; text-align:center; color:var(--text-muted); margin-top:24px;">
+        No matching calculator found. Try searching for "BMI", "loan", "salary", "percentage", "age", or "electricity".
+      </p>
+    </section>
+
+    <!-- In-Content Ad Slot -->
+    <div data-ad-slot-name="inContent"></div>
+
+    <section class="section">
+      <div class="section-header">
+        <div>
+          <h2>Why Use Quick Calc Hub?</h2>
+          <p>Built for speed, clarity, and privacy on every device.</p>
+        </div>
+      </div>
+      <div class="features-grid">
+        <div class="feature-box">
+          <h3>Private by Default</h3>
+          <p>All calculations run directly in your browser. We never upload your salary, health, or loan inputs to a server.</p>
+        </div>
+        <div class="feature-box">
+          <h3>Clear Explanations</h3>
+          <p>Every tool includes formulas, worked examples, and FAQs so you understand the numbers behind the answer.</p>
+        </div>
+        <div class="feature-box">
+          <h3>Multi-Currency Ready</h3>
+          <p>Finance and utility calculators support USD, EUR, GBP, INR, and PKR so you can plan wherever you live.</p>
+        </div>
+        <div class="feature-box">
+          <h3>Mobile-Friendly</h3>
+          <p>Designed to load fast and work comfortably on phones, tablets, and desktop screens with zero clutter.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Frequently Asked Questions</h2>
+      <details class="faq-item">
+        <summary>Are all calculators on Quick Calc Hub free to use?</summary>
+        <p>Yes. Every calculator on this website is completely free with no account registration or usage limits. The site is supported by non-intrusive display advertising.</p>
+      </details>
+      <details class="faq-item">
+        <summary>How accurate are the financial and tax estimates?</summary>
+        <p>All formulas follow standard mathematical definitions (such as standard reducing-balance EMI and WHO BMI thresholds). Tax brackets and utility tariffs vary by country, so treat salary and bill outputs as planning estimates and verify with official local rates when needed.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Do you save the numbers I enter?</summary>
+        <p>No. Calculations happen strictly inside your web browser using JavaScript, and your inputs are not stored or sent to any backend database.</p>
+      </details>
+    </section>
+
+    <!-- Footer Responsive Ad Slot -->
+    <div data-ad-slot-name="footerBanner"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>Quick Calc Hub</h4>
+          <p>Free, reliable online calculators for health, math, personal finance, and household utility bills. Designed to give fast answers with clear explanations.</p>
+        </div>
+        <div>
+          <h4>Calculators</h4>
+          <ul class="footer-links">
+            <li><a href="bmi.html">BMI Calculator</a></li>
+            <li><a href="age.html">Age Calculator</a></li>
+            <li><a href="percentage.html">Percentage Calculator</a></li>
+            <li><a href="loan-emi.html">Loan &amp; EMI Calculator</a></li>
+            <li><a href="salary-tax.html">Salary &amp; Tax Calculator</a></li>
+            <li><a href="electricity-bill.html">Electricity Bill Calculator</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Company &amp; Legal</h4>
+          <ul class="footer-links">
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="terms.html">Terms of Service</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-current-year>2026</span> Quick Calc Hub. All rights reserved.</span>
+        <span>Informational estimates only — not medical, tax, or financial advice.</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

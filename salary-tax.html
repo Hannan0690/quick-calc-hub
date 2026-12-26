@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Salary &amp; Tax Calculator — Estimate Take-Home Pay | Quick Calc Hub</title>
+  <meta name="description" content="Free salary and income tax calculator. Estimate monthly and annual net take-home pay using progressive tax brackets or a custom effective tax rate." />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="ads-config.js" defer></script>
+  <script src="common.js" defer></script>
+  <script src="calculators.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">∑</span>
+        <span>Quick Calc Hub<span class="brand-sub">Free Everyday Calculators</span></span>
+      </a>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="bmi.html">BMI</a>
+        <a href="age.html">Age</a>
+        <a href="percentage.html">Percentage</a>
+        <a href="loan-emi.html">Loan &amp; EMI</a>
+        <a href="salary-tax.html" class="active">Salary &amp; Tax</a>
+        <a href="electricity-bill.html">Electricity</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="index.html">Home</a> / <span>Salary &amp; Tax Calculator</span>
+    </div>
+
+    <div class="page-title-block">
+      <h1>Salary &amp; Tax Calculator</h1>
+      <p>Convert gross annual or monthly salary into estimated take-home pay after income tax and payroll deductions.</p>
+    </div>
+
+    <div data-ad-slot-name="headerBanner"></div>
+
+    <div class="page-layout">
+      <div>
+        <section class="card">
+          <form id="tax-form">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="tax-currency">Currency</label>
+                <select id="tax-currency">
+                  <option value="$">USD ($)</option>
+                  <option value="€">EUR (€)</option>
+                  <option value="£">GBP (£)</option>
+                  <option value="₹">INR (₹)</option>
+                  <option value="PKR ">PKR</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="tax-period">Salary Period</label>
+                <select id="tax-period">
+                  <option value="annual">Annual (Per Year)</option>
+                  <option value="monthly">Monthly (Per Month)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="tax-income">Gross Salary</label>
+                <input type="number" id="tax-income" min="1" step="100" value="75000" required />
+              </div>
+              <div class="form-group">
+                <label for="tax-mode">Tax Calculation Mode</label>
+                <select id="tax-mode">
+                  <option value="progressive">Progressive Brackets (US Single Est.)</option>
+                  <option value="custom">Custom Effective Tax Rate (%)</option>
+                </select>
+              </div>
+              <div class="form-group" id="tax-std-deduction-group">
+                <label for="tax-std-deduction">Standard Deduction (Annual)</label>
+                <input type="number" id="tax-std-deduction" min="0" step="100" value="15750" />
+                <span class="input-hint">Set to 0 if your country taxes from the first dollar.</span>
+              </div>
+              <div class="form-group" id="tax-custom-rate-group" style="display:none;">
+                <label for="tax-rate">Effective Income Tax Rate (%)</label>
+                <input type="number" id="tax-rate" min="0" max="80" step="0.1" value="18" />
+                <span class="input-hint">Great for any country's flat or average tax rate.</span>
+              </div>
+              <div class="form-group">
+                <label for="tax-other-pct">Other Deductions (% of Gross)</label>
+                <input type="number" id="tax-other-pct" min="0" max="50" step="0.1" value="7.65" />
+                <span class="input-hint">e.g., Social Security, pension, health, or PF contributions.</span>
+              </div>
+            </div>
+
+            <div class="btn-row">
+              <button type="submit" class="btn btn-primary">Calculate Take-Home Pay</button>
+              <button type="button" id="tax-reset" class="btn btn-secondary">Reset</button>
+            </div>
+            <div id="tax-error" class="error-msg hidden" role="alert"></div>
+          </form>
+
+          <div id="tax-result" class="result-box hidden" aria-live="polite">
+            <div class="result-headline">
+              <div>
+                <div class="result-label">Estimated Monthly Take-Home</div>
+                <div class="result-big" id="tax-monthly-net">—</div>
+              </div>
+              <span class="status-badge status-warn" id="tax-effective-rate">—</span>
+            </div>
+
+            <div class="stats-grid">
+              <div class="stat-item">
+                <span class="k">Annual Gross</span>
+                <span class="v" id="tax-annual-gross">—</span>
+              </div>
+              <div class="stat-item">
+                <span class="k">Annual Income Tax</span>
+                <span class="v" id="tax-annual-tax">—</span>
+              </div>
+              <div class="stat-item">
+                <span class="k">Other Deductions / Yr</span>
+                <span class="v" id="tax-other-out">—</span>
+              </div>
+              <div class="stat-item">
+                <span class="k">Annual Net Take-Home</span>
+                <span class="v" id="tax-annual-net">—</span>
+              </div>
+            </div>
+
+            <div class="visual-bar" aria-hidden="true">
+              <div class="seg-c" id="tax-bar-net" style="width:72%;"></div>
+              <div class="seg-b" id="tax-bar-tax" style="width:20%;"></div>
+              <div class="seg-a" id="tax-bar-other" style="width:8%;"></div>
+            </div>
+            <div class="bar-legend">
+              <span><span class="dot" style="background:var(--success);"></span>Net Take-Home</span>
+              <span><span class="dot" style="background:#f59e0b;"></span>Income Tax</span>
+              <span><span class="dot" style="background:var(--primary);"></span>Other Deductions</span>
+            </div>
+            <p class="result-note">Note: This tool provides a planning estimate. Actual taxes vary by state/province, filing status, allowances, and tax year.</p>
+          </div>
+        </section>
+
+        <div data-ad-slot-name="inContent"></div>
+
+        <article class="card">
+          <h2>Gross Salary vs. Net Take-Home Pay</h2>
+          <p>Your <strong>gross salary</strong> is the headline figure on your employment offer before any withholdings. Your <strong>net pay</strong> (take-home pay) is the amount deposited into your bank account after income tax, social insurance, pension, and benefit deductions.</p>
+          <div class="formula-box">
+            Net Pay = Gross Salary − Income Tax − Payroll/Other Deductions<br />
+            Effective Deduction Rate = (Total Tax &amp; Deductions ÷ Gross Salary) × 100
+          </div>
+          <h3>Marginal vs. Effective Tax Rate</h3>
+          <p>In a progressive tax system, only the income <em>inside</em> each bracket is taxed at that bracket's rate. That is why your overall <strong>effective tax rate</strong> is almost always lower than your top marginal tax bracket.</p>
+          <h3>Frequently Asked Questions</h3>
+          <details class="faq-item">
+            <summary>Can I use this for countries outside the United States?</summary>
+            <p>Yes. Switch the Tax Calculation Mode to <strong>Custom Effective Tax Rate (%)</strong> and select your currency to estimate take-home pay anywhere in the world.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Does this include state or city income taxes?</summary>
+            <p>The progressive bracket option models federal brackets only. To include state, provincial, or local taxes, add their approximate percentage using the "Other Deductions" field.</p>
+          </details>
+        </article>
+      </div>
+
+      <aside class="sidebar">
+        <div data-ad-slot-name="sidebar"></div>
+        <div class="sidebar-card">
+          <h3>Other Calculators</h3>
+          <ul class="sidebar-links">
+            <li><a href="bmi.html">BMI Calculator <span>→</span></a></li>
+            <li><a href="age.html">Age Calculator <span>→</span></a></li>
+            <li><a href="percentage.html">Percentage Calculator <span>→</span></a></li>
+            <li><a href="loan-emi.html">Loan &amp; EMI Calculator <span>→</span></a></li>
+            <li><a href="electricity-bill.html">Electricity Bill Calculator <span>→</span></a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+
+    <div data-ad-slot-name="footerBanner"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>Quick Calc Hub</h4>
+          <p>Free, accurate online calculators for everyday health, math, finance, and utility estimates.</p>
+        </div>
+        <div>
+          <h4>Calculators</h4>
+          <ul class="footer-links">
+            <li><a href="bmi.html">BMI Calculator</a></li>
+            <li><a href="age.html">Age Calculator</a></li>
+            <li><a href="percentage.html">Percentage Calculator</a></li>
+            <li><a href="loan-emi.html">Loan &amp; EMI Calculator</a></li>
+            <li><a href="salary-tax.html">Salary &amp; Tax Calculator</a></li>
+            <li><a href="electricity-bill.html">Electricity Bill Calculator</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Company &amp; Legal</h4>
+          <ul class="footer-links">
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="terms.html">Terms of Service</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-current-year>2026</span> Quick Calc Hub. All rights reserved.</span>
+        <span>Not tax advice — consult a licensed tax advisor for filing decisions.</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
