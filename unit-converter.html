@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unit Converter — Length, Weight, Temp, Speed, Area &amp; Data | Quick Calc Hub</title>
+  <meta name="description" content="Instant online unit converter for length, weight, temperature, speed, area, and data storage with one-click swap." />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="ads-config.js" defer></script>
+  <script src="common.js" defer></script>
+  <script src="calculators-extra.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">∑</span>
+        <span>Quick Calc Hub<span class="brand-sub">13 Free Everyday Calculators</span></span>
+      </a>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="electricity-bill.html">Electricity</a>
+        <a href="fuel-cost.html">Fuel Cost</a>
+        <a href="unit-converter.html" class="active">Converter</a>
+        <a href="tip-split.html">Tip Split</a>
+        <a href="percentage.html">Percentage</a>
+        <a href="bmi.html">BMI</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb"><a href="index.html">Home</a> / <span>Daily Utilities</span> / <span>Unit Converter</span></div>
+    <div class="page-title-block">
+      <h1>Unit Converter</h1>
+      <p>Convert length, weight, temperature, speed, area, and data storage instantly as you type.</p>
+    </div>
+
+    <div data-ad-slot-name="headerBanner"></div>
+
+    <div class="page-layout">
+      <div>
+        <section class="card">
+          <div class="form-grid">
+            <div class="form-group full">
+              <label for="uc-category">Measurement Category</label>
+              <select id="uc-category">
+                <option value="length">Length (m, km, ft, in, mi)</option>
+                <option value="weight">Weight (kg, g, lb, oz)</option>
+                <option value="temperature">Temperature (°C, °F, K)</option>
+                <option value="speed">Speed (km/h, mph, m/s, knots)</option>
+                <option value="area">Area (m², ft², acres, hectares)</option>
+                <option value="data">Data Storage (B, KB, MB, GB, TB)</option>
+              </select>
+            </div>
+            <div class="form-group full">
+              <label for="uc-value">Value to Convert</label>
+              <input type="number" id="uc-value" step="any" value="10" />
+            </div>
+          </div>
+
+          <div class="converter-swap-row" style="margin-top:16px;">
+            <div class="form-group">
+              <label for="uc-from">From</label>
+              <select id="uc-from"></select>
+            </div>
+            <button type="button" id="uc-swap-btn" class="btn btn-secondary" title="Swap units" aria-label="Swap units">⇄ Swap</button>
+            <div class="form-group">
+              <label for="uc-to">To</label>
+              <select id="uc-to"></select>
+            </div>
+          </div>
+
+          <div id="uc-result" class="result-box" aria-live="polite">
+            <div class="result-label">Converted Result</div>
+            <div class="result-big" id="uc-output">—</div>
+            <p class="result-note" id="uc-formula"></p>
+            <div class="btn-row" style="margin-top:10px;">
+              <button type="button" id="uc-save-btn" class="btn btn-primary btn-sm">Save to History</button>
+            </div>
+          </div>
+        </section>
+
+        <div data-ad-slot-name="inContent"></div>
+
+        <article class="card">
+          <h2>Popular Quick Reference Conversions</h2>
+          <ul>
+            <li>1 kilometer = 0.621371 miles</li>
+            <li>1 kilogram = 2.20462 pounds</li>
+            <li>1 foot = 30.48 centimeters (1 inch = 2.54 cm)</li>
+            <li>0 °C = 32 °F • 100 °C = 212 °F</li>
+            <li>1 GB = 1,024 MB (binary)</li>
+          </ul>
+        </article>
+      </div>
+
+      <aside class="sidebar">
+        <div data-ad-slot-name="sidebar"></div>
+        <div class="sidebar-card">
+          <h3>Daily Utilities</h3>
+          <ul class="sidebar-links">
+            <li><a href="electricity-bill.html">Electricity Bill <span>→</span></a></li>
+            <li><a href="fuel-cost.html">Fuel Cost Calculator <span>→</span></a></li>
+            <li><a href="tip-split.html">Tip &amp; Bill Split <span>→</span></a></li>
+            <li><a href="index.html">← All 13 Calculators</a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+
+    <div data-ad-slot-name="footerBanner"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>© <span data-current-year>2026</span> Quick Calc Hub. All rights reserved.</span>
+        <span><a href="about.html" style="color:#cbd5e1;">About</a> • <a href="privacy.html" style="color:#cbd5e1;">Privacy</a> • <a href="terms.html" style="color:#cbd5e1;">Terms</a> • <a href="contact.html" style="color:#cbd5e1;">Contact</a></span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

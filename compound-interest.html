@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Compound Interest Calculator — Savings &amp; Investment Growth | Quick Calc Hub</title>
+  <meta name="description" content="Free compound interest calculator with monthly contributions, live sliders, donut chart, and yearly growth table. See how your investments grow over time." />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="ads-config.js" defer></script>
+  <script src="common.js" defer></script>
+  <script src="calculators-extra.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">∑</span>
+        <span>Quick Calc Hub<span class="brand-sub">13 Free Everyday Calculators</span></span>
+      </a>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="compound-interest.html" class="active">Savings</a>
+        <a href="mortgage.html">Mortgage</a>
+        <a href="loan-emi.html">Loans</a>
+        <a href="salary-tax.html">Salary</a>
+        <a href="bmi.html">BMI</a>
+        <a href="unit-converter.html">Converter</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb"><a href="index.html">Home</a> / <span>Finance &amp; Money</span> / <span>Compound Interest</span></div>
+    <div class="page-title-block">
+      <h1>Compound Interest Calculator</h1>
+      <p>Discover how your starting balance and monthly contributions grow over time through compounding.</p>
+    </div>
+
+    <div data-ad-slot-name="headerBanner"></div>
+
+    <div class="page-layout">
+      <div>
+        <section class="card">
+          <form id="ci-form">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="ci-currency">Currency</label>
+                <select id="ci-currency">
+                  <option value="$">USD ($)</option>
+                  <option value="€">EUR (€)</option>
+                  <option value="£">GBP (£)</option>
+                  <option value="₹">INR (₹)</option>
+                  <option value="PKR ">PKR</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="ci-freq">Compounding Frequency</label>
+                <select id="ci-freq">
+                  <option value="12">Monthly (12/yr)</option>
+                  <option value="4">Quarterly (4/yr)</option>
+                  <option value="1">Annually (1/yr)</option>
+                  <option value="365">Daily (365/yr)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="ci-initial">Starting Balance</label>
+                <input type="number" id="ci-initial" min="0" step="100" value="5000" required />
+              </div>
+              <div class="form-group">
+                <label for="ci-monthly">Monthly Contribution</label>
+                <input type="number" id="ci-monthly" min="0" step="25" value="200" required />
+              </div>
+              <div class="form-group">
+                <label for="ci-rate">Annual Interest Rate (%) <span class="label-val" id="ci-rate-lbl">8%</span></label>
+                <input type="number" id="ci-rate" min="0" max="50" step="0.1" value="8" required />
+                <input type="range" id="ci-rate-range" min="0" max="25" step="0.25" value="8" aria-label="Interest rate slider" />
+              </div>
+              <div class="form-group">
+                <label for="ci-years">Time Horizon (Years) <span class="label-val" id="ci-years-lbl">20 yrs</span></label>
+                <input type="number" id="ci-years" min="1" max="60" step="1" value="20" required />
+                <input type="range" id="ci-years-range" min="1" max="45" step="1" value="20" aria-label="Years slider" />
+              </div>
+            </div>
+            <div class="btn-row">
+              <button type="submit" class="btn btn-primary">Calculate &amp; Save</button>
+            </div>
+            <div id="ci-error" class="error-msg hidden"></div>
+          </form>
+
+          <div id="ci-result" class="result-box hidden" aria-live="polite">
+            <div class="result-headline">
+              <div>
+                <div class="result-label">Projected Future Value</div>
+                <div class="result-big" id="ci-total">—</div>
+              </div>
+              <span class="status-badge status-good" id="ci-growth-pct">—</span>
+            </div>
+
+            <div class="chart-split">
+              <div class="donut-wrap" id="ci-donut"></div>
+              <div class="stats-grid" style="grid-template-columns:1fr;">
+                <div class="stat-item">
+                  <span class="k">Total Contributed</span>
+                  <span class="v" id="ci-contributed">—</span>
+                </div>
+                <div class="stat-item">
+                  <span class="k">Total Interest Earned</span>
+                  <span class="v" id="ci-interest" style="color:var(--success);">—</span>
+                </div>
+              </div>
+            </div>
+            <div class="bar-legend">
+              <span><span class="dot" style="background:var(--primary);"></span>Total Contributed</span>
+              <span><span class="dot" style="background:var(--success);"></span>Compound Interest Earned</span>
+            </div>
+
+            <h3 style="margin-top:20px;">Year-by-Year Growth</h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Year</th><th>Total Contributed</th><th>Interest Earned</th><th>Ending Balance</th></tr>
+                </thead>
+                <tbody id="ci-schedule-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <div data-ad-slot-name="inContent"></div>
+
+        <article class="card">
+          <h2>How Compound Interest Works</h2>
+          <p>Compound interest means earning interest not just on your original deposit, but also on the interest you have already earned. Over longer periods, this creates exponential growth.</p>
+          <div class="formula-box">A = P × (1 + r ÷ n)ⁿᵗ</div>
+          <p><strong>Rule of 72 shortcut:</strong> Divide 72 by your annual return rate to estimate how many years it takes to double your money (at 8%, your money doubles roughly every 9 years).</p>
+        </article>
+      </div>
+
+      <aside class="sidebar">
+        <div data-ad-slot-name="sidebar"></div>
+        <div class="sidebar-card">
+          <h3>Finance Calculators</h3>
+          <ul class="sidebar-links">
+            <li><a href="mortgage.html">Mortgage Calculator <span>→</span></a></li>
+            <li><a href="loan-emi.html">Loan &amp; EMI Calculator <span>→</span></a></li>
+            <li><a href="salary-tax.html">Salary &amp; Tax Calculator <span>→</span></a></li>
+            <li><a href="index.html">← All 13 Calculators</a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+
+    <div data-ad-slot-name="footerBanner"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>© <span data-current-year>2026</span> Quick Calc Hub. All rights reserved.</span>
+        <span><a href="about.html" style="color:#cbd5e1;">About</a> • <a href="privacy.html" style="color:#cbd5e1;">Privacy</a> • <a href="terms.html" style="color:#cbd5e1;">Terms</a> • <a href="contact.html" style="color:#cbd5e1;">Contact</a></span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

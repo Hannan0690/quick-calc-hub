@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calorie &amp; BMR Calculator (TDEE) | Quick Calc Hub</title>
+  <meta name="description" content="Calculate daily calorie needs (TDEE), Basal Metabolic Rate (BMR), weight loss/gain targets, and balanced protein, carbs, and fat macros." />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="ads-config.js" defer></script>
+  <script src="common.js" defer></script>
+  <script src="calculators-extra.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">∑</span>
+        <span>Quick Calc Hub<span class="brand-sub">13 Free Everyday Calculators</span></span>
+      </a>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="bmi.html">BMI</a>
+        <a href="calorie-bmr.html" class="active">Calories</a>
+        <a href="compound-interest.html">Savings</a>
+        <a href="loan-emi.html">Loans</a>
+        <a href="gpa.html">GPA</a>
+        <a href="unit-converter.html">Converter</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb"><a href="index.html">Home</a> / <span>Health &amp; Fitness</span> / <span>Calorie &amp; BMR</span></div>
+    <div class="page-title-block">
+      <h1>Calorie &amp; BMR Calculator (TDEE)</h1>
+      <p>Estimate your daily maintenance calories, Basal Metabolic Rate, weight-loss/gain targets, and balanced macro breakdown.</p>
+    </div>
+
+    <div data-ad-slot-name="headerBanner"></div>
+
+    <div class="page-layout">
+      <div>
+        <section class="card">
+          <form id="cal-form">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="cal-sex">Biological Sex</label>
+                <select id="cal-sex">
+                  <option value="male">Male</option>
+                  <option value="female">Female</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="cal-age">Age (years)</label>
+                <input type="number" id="cal-age" min="10" max="110" value="28" required />
+              </div>
+              <div class="form-group">
+                <label for="cal-weight">Weight (kg)</label>
+                <input type="number" id="cal-weight" min="20" max="300" step="0.5" value="75" required />
+              </div>
+              <div class="form-group">
+                <label for="cal-height">Height (cm)</label>
+                <input type="number" id="cal-height" min="100" max="240" step="0.5" value="178" required />
+              </div>
+              <div class="form-group full">
+                <label for="cal-activity">Activity Level</label>
+                <select id="cal-activity">
+                  <option value="1.2">Sedentary (little or no exercise)</option>
+                  <option value="1.375">Lightly active (exercise 1–3 days/week)</option>
+                  <option value="1.55" selected>Moderately active (exercise 3–5 days/week)</option>
+                  <option value="1.725">Very active (hard exercise 6–7 days/week)</option>
+                  <option value="1.9">Extra active (physical job / intense training)</option>
+                </select>
+              </div>
+            </div>
+            <div class="btn-row">
+              <button type="submit" class="btn btn-primary">Calculate &amp; Save</button>
+            </div>
+            <div id="cal-error" class="error-msg hidden"></div>
+          </form>
+
+          <div id="cal-result" class="result-box hidden" aria-live="polite">
+            <div class="result-headline">
+              <div>
+                <div class="result-label">Maintenance Calories (TDEE)</div>
+                <div class="result-big" id="cal-tdee">—</div>
+              </div>
+              <span class="status-badge status-info">BMR: <span id="cal-bmr">—</span></span>
+            </div>
+
+            <div class="stats-grid" style="grid-template-columns:repeat(2, minmax(0, 1fr));">
+              <div class="stat-item"><span class="k">Weight Loss (−0.5 kg/wk)</span><span class="v" id="cal-loss">—</span></div>
+              <div class="stat-item"><span class="k">Mild Loss (−0.25 kg/wk)</span><span class="v" id="cal-mild-loss">—</span></div>
+              <div class="stat-item"><span class="k">Mild Gain (+0.25 kg/wk)</span><span class="v" id="cal-mild-gain">—</span></div>
+              <div class="stat-item"><span class="k">Weight Gain (+0.5 kg/wk)</span><span class="v" id="cal-gain">—</span></div>
+            </div>
+
+            <h3 style="margin-top:18px;">Balanced Daily Macros (30% Protein / 40% Carbs / 30% Fat)</h3>
+            <div class="stats-grid">
+              <div class="stat-item"><span class="k">Protein</span><span class="v" id="cal-protein">—</span></div>
+              <div class="stat-item"><span class="k">Carbohydrates</span><span class="v" id="cal-carbs">—</span></div>
+              <div class="stat-item"><span class="k">Healthy Fats</span><span class="v" id="cal-fat">—</span></div>
+            </div>
+          </div>
+        </section>
+
+        <div data-ad-slot-name="inContent"></div>
+
+        <article class="card">
+          <h2>BMR vs. TDEE Explained</h2>
+          <p><strong>BMR (Basal Metabolic Rate)</strong> is the calories your body burns completely at rest. <strong>TDEE (Total Daily Energy Expenditure)</strong> multiplies BMR by your daily activity level to estimate how many calories maintain your current weight.</p>
+          <div class="formula-box">
+            Mifflin-St Jeor (Men): BMR = 10W + 6.25H − 5A + 5<br />
+            Mifflin-St Jeor (Women): BMR = 10W + 6.25H − 5A − 161
+          </div>
+        </article>
+      </div>
+
+      <aside class="sidebar">
+        <div data-ad-slot-name="sidebar"></div>
+        <div class="sidebar-card">
+          <h3>Health Calculators</h3>
+          <ul class="sidebar-links">
+            <li><a href="bmi.html">BMI Calculator <span>→</span></a></li>
+            <li><a href="age.html">Age Calculator <span>→</span></a></li>
+            <li><a href="index.html">← All 13 Calculators</a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+
+    <div data-ad-slot-name="footerBanner"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>© <span data-current-year>2026</span> Quick Calc Hub. All rights reserved.</span>
+        <span>Informational estimate only — not medical or nutritionist advice.</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

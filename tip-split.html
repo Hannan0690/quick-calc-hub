@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tip &amp; Bill Split Calculator | Quick Calc Hub</title>
+  <meta name="description" content="Split restaurant bills effortlessly with quick tip preset buttons, live slider, and exact per-person totals." />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="ads-config.js" defer></script>
+  <script src="common.js" defer></script>
+  <script src="calculators-extra.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">∑</span>
+        <span>Quick Calc Hub<span class="brand-sub">13 Free Everyday Calculators</span></span>
+      </a>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="electricity-bill.html">Electricity</a>
+        <a href="fuel-cost.html">Fuel Cost</a>
+        <a href="unit-converter.html">Converter</a>
+        <a href="tip-split.html" class="active">Tip Split</a>
+        <a href="percentage.html">Percentage</a>
+        <a href="loan-emi.html">Loans</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb"><a href="index.html">Home</a> / <span>Daily Utilities</span> / <span>Tip &amp; Bill Split</span></div>
+    <div class="page-title-block">
+      <h1>Tip &amp; Bill Split Calculator</h1>
+      <p>Calculate tips and split group dining or travel bills fairly in seconds.</p>
+    </div>
+
+    <div data-ad-slot-name="headerBanner"></div>
+
+    <div class="page-layout">
+      <div>
+        <section class="card">
+          <form id="tip-form">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="tip-currency">Currency</label>
+                <select id="tip-currency">
+                  <option value="$">USD ($)</option>
+                  <option value="€">EUR (€)</option>
+                  <option value="£">GBP (£)</option>
+                  <option value="₹">INR (₹)</option>
+                  <option value="PKR ">PKR</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="tip-bill">Bill Amount</label>
+                <input type="number" id="tip-bill" min="0" step="0.5" value="128.50" required />
+              </div>
+              <div class="form-group full">
+                <label for="tip-pct">Tip Percentage <span class="label-val" id="tip-pct-lbl">15%</span></label>
+                <div class="preset-chips" style="margin-bottom:6px;">
+                  <button type="button" class="chip-btn" data-tip-preset="10">10%</button>
+                  <button type="button" class="chip-btn" data-tip-preset="15">15%</button>
+                  <button type="button" class="chip-btn" data-tip-preset="18">18%</button>
+                  <button type="button" class="chip-btn" data-tip-preset="20">20%</button>
+                  <button type="button" class="chip-btn" data-tip-preset="25">25%</button>
+                </div>
+                <input type="number" id="tip-pct" min="0" max="100" step="0.5" value="15" />
+                <input type="range" id="tip-pct-range" min="0" max="40" step="0.5" value="15" aria-label="Tip slider" />
+              </div>
+              <div class="form-group full">
+                <label for="tip-people">Number of People</label>
+                <input type="number" id="tip-people" min="1" max="100" step="1" value="4" />
+              </div>
+            </div>
+            <div class="btn-row">
+              <button type="submit" class="btn btn-primary">Save to History</button>
+            </div>
+          </form>
+
+          <div id="tip-result" class="result-box hidden" aria-live="polite">
+            <div class="result-label">Each Person Pays</div>
+            <div class="result-big" id="tip-per-person">—</div>
+            <div class="stats-grid" style="margin-top:14px;">
+              <div class="stat-item"><span class="k">Total Tip</span><span class="v" id="tip-total-amt">—</span></div>
+              <div class="stat-item"><span class="k">Tip Per Person</span><span class="v" id="tip-each-tip">—</span></div>
+              <div class="stat-item"><span class="k">Grand Total</span><span class="v" id="tip-grand-total">—</span></div>
+            </div>
+          </div>
+        </section>
+
+        <div data-ad-slot-name="inContent"></div>
+      </div>
+
+      <aside class="sidebar">
+        <div data-ad-slot-name="sidebar"></div>
+        <div class="sidebar-card">
+          <h3>Daily Utilities</h3>
+          <ul class="sidebar-links">
+            <li><a href="electricity-bill.html">Electricity Bill <span>→</span></a></li>
+            <li><a href="fuel-cost.html">Fuel Cost Calculator <span>→</span></a></li>
+            <li><a href="unit-converter.html">Unit Converter <span>→</span></a></li>
+            <li><a href="index.html">← All 13 Calculators</a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+
+    <div data-ad-slot-name="footerBanner"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>© <span data-current-year>2026</span> Quick Calc Hub. All rights reserved.</span>
+        <span><a href="about.html" style="color:#cbd5e1;">About</a> • <a href="privacy.html" style="color:#cbd5e1;">Privacy</a> • <a href="terms.html" style="color:#cbd5e1;">Terms</a> • <a href="contact.html" style="color:#cbd5e1;">Contact</a></span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

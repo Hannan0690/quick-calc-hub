@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mortgage Calculator — Monthly Payment, Tax &amp; Insurance | Quick Calc Hub</title>
+  <meta name="description" content="Free mortgage calculator including down payment, interest rate, property tax, home insurance, and HOA fees with an interactive donut chart." />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="ads-config.js" defer></script>
+  <script src="common.js" defer></script>
+  <script src="calculators-extra.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">∑</span>
+        <span>Quick Calc Hub<span class="brand-sub">13 Free Everyday Calculators</span></span>
+      </a>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="compound-interest.html">Savings</a>
+        <a href="mortgage.html" class="active">Mortgage</a>
+        <a href="loan-emi.html">Loans</a>
+        <a href="salary-tax.html">Salary</a>
+        <a href="bmi.html">BMI</a>
+        <a href="unit-converter.html">Converter</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb"><a href="index.html">Home</a> / <span>Finance &amp; Money</span> / <span>Mortgage Calculator</span></div>
+    <div class="page-title-block">
+      <h1>Mortgage Calculator</h1>
+      <p>Estimate your true monthly home payment including principal &amp; interest, property tax, home insurance, and HOA fees.</p>
+    </div>
+
+    <div data-ad-slot-name="headerBanner"></div>
+
+    <div class="page-layout">
+      <div>
+        <section class="card">
+          <form id="mtg-form">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="mtg-currency">Currency</label>
+                <select id="mtg-currency">
+                  <option value="$">USD ($)</option>
+                  <option value="€">EUR (€)</option>
+                  <option value="£">GBP (£)</option>
+                  <option value="₹">INR (₹)</option>
+                  <option value="PKR ">PKR</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="mtg-price">Home Price</label>
+                <input type="number" id="mtg-price" min="1000" step="5000" value="300000" required />
+              </div>
+              <div class="form-group">
+                <label for="mtg-down-pct">Down Payment (%) <span class="label-val" id="mtg-down-lbl">20%</span></label>
+                <input type="number" id="mtg-down-pct" min="0" max="99" step="1" value="20" required />
+                <input type="range" id="mtg-down-range" min="0" max="60" step="1" value="20" aria-label="Down payment slider" />
+              </div>
+              <div class="form-group">
+                <label for="mtg-rate">Interest Rate (%) <span class="label-val" id="mtg-rate-lbl">6.5%</span></label>
+                <input type="number" id="mtg-rate" min="0" max="25" step="0.05" value="6.5" required />
+                <input type="range" id="mtg-rate-range" min="1" max="15" step="0.1" value="6.5" aria-label="Mortgage rate slider" />
+              </div>
+              <div class="form-group">
+                <label for="mtg-years">Loan Term (Years)</label>
+                <select id="mtg-years">
+                  <option value="30" selected>30 Years</option>
+                  <option value="20">20 Years</option>
+                  <option value="15">15 Years</option>
+                  <option value="10">10 Years</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="mtg-tax">Annual Property Tax</label>
+                <input type="number" id="mtg-tax" min="0" step="100" value="3000" />
+              </div>
+              <div class="form-group">
+                <label for="mtg-ins">Annual Home Insurance</label>
+                <input type="number" id="mtg-ins" min="0" step="50" value="1200" />
+              </div>
+              <div class="form-group">
+                <label for="mtg-hoa">Monthly HOA Fee</label>
+                <input type="number" id="mtg-hoa" min="0" step="10" value="0" />
+              </div>
+            </div>
+            <div class="btn-row">
+              <button type="submit" class="btn btn-primary">Calculate &amp; Save</button>
+            </div>
+            <div id="mtg-error" class="error-msg hidden"></div>
+          </form>
+
+          <div id="mtg-result" class="result-box hidden" aria-live="polite">
+            <div class="result-headline">
+              <div>
+                <div class="result-label">Total Monthly Payment</div>
+                <div class="result-big" id="mtg-monthly-total">—</div>
+              </div>
+              <span class="status-badge status-info">Includes P&amp;I + Escrow</span>
+            </div>
+
+            <div class="chart-split">
+              <div class="donut-wrap" id="mtg-donut"></div>
+              <div class="stats-grid" style="grid-template-columns:repeat(2, minmax(0, 1fr));">
+                <div class="stat-item"><span class="k">Principal &amp; Interest</span><span class="v" id="mtg-pi">—</span></div>
+                <div class="stat-item"><span class="k">Tax + Ins + HOA / mo</span><span class="v" id="mtg-tax-mo">—</span></div>
+                <div class="stat-item"><span class="k">Loan Amount</span><span class="v" id="mtg-loan-amt">—</span></div>
+                <div class="stat-item"><span class="k">Down Payment</span><span class="v" id="mtg-down-amt">—</span></div>
+              </div>
+            </div>
+            <div class="stat-item" style="margin-top:10px;">
+              <span class="k">Total Interest Over Life of Mortgage</span>
+              <span class="v" id="mtg-total-interest">—</span>
+            </div>
+            <div class="bar-legend" style="margin-top:12px;">
+              <span><span class="dot" style="background:var(--primary);"></span>P &amp; I</span>
+              <span><span class="dot" style="background:#f59e0b;"></span>Property Tax</span>
+              <span><span class="dot" style="background:var(--success);"></span>Insurance</span>
+              <span><span class="dot" style="background:var(--accent);"></span>HOA</span>
+            </div>
+          </div>
+        </section>
+
+        <div data-ad-slot-name="inContent"></div>
+
+        <article class="card">
+          <h2>What Makes Up a Monthly Mortgage Payment?</h2>
+          <p>Homeowners typically budget using <strong>PITI</strong>: Principal, Interest, Taxes, and Insurance. Putting at least <strong>20% down</strong> often eliminates private mortgage insurance (PMI) and lowers your monthly payment significantly.</p>
+        </article>
+      </div>
+
+      <aside class="sidebar">
+        <div data-ad-slot-name="sidebar"></div>
+        <div class="sidebar-card">
+          <h3>Finance Calculators</h3>
+          <ul class="sidebar-links">
+            <li><a href="compound-interest.html">Compound Interest <span>→</span></a></li>
+            <li><a href="loan-emi.html">Loan &amp; EMI Calculator <span>→</span></a></li>
+            <li><a href="salary-tax.html">Salary &amp; Tax Calculator <span>→</span></a></li>
+            <li><a href="index.html">← All 13 Calculators</a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+
+    <div data-ad-slot-name="footerBanner"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>© <span data-current-year>2026</span> Quick Calc Hub. All rights reserved.</span>
+        <span><a href="about.html" style="color:#cbd5e1;">About</a> • <a href="privacy.html" style="color:#cbd5e1;">Privacy</a> • <a href="terms.html" style="color:#cbd5e1;">Terms</a> • <a href="contact.html" style="color:#cbd5e1;">Contact</a></span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fuel Cost &amp; Road Trip Calculator | Quick Calc Hub</title>
+  <meta name="description" content="Calculate fuel needed, total road trip gas cost, round-trip expenses, and split cost per passenger in km/L or MPG." />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="ads-config.js" defer></script>
+  <script src="common.js" defer></script>
+  <script src="calculators-extra.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">∑</span>
+        <span>Quick Calc Hub<span class="brand-sub">13 Free Everyday Calculators</span></span>
+      </a>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="electricity-bill.html">Electricity</a>
+        <a href="fuel-cost.html" class="active">Fuel Cost</a>
+        <a href="unit-converter.html">Converter</a>
+        <a href="tip-split.html">Tip Split</a>
+        <a href="loan-emi.html">Loans</a>
+        <a href="bmi.html">BMI</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb"><a href="index.html">Home</a> / <span>Daily Utilities</span> / <span>Fuel Cost Calculator</span></div>
+    <div class="page-title-block">
+      <h1>Fuel Cost &amp; Road Trip Calculator</h1>
+      <p>Estimate how much fuel your trip will use, total petrol/diesel cost, and the fair split per passenger.</p>
+    </div>
+
+    <div data-ad-slot-name="headerBanner"></div>
+
+    <div class="page-layout">
+      <div>
+        <section class="card">
+          <form id="fuel-form">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="fuel-unit">Units</label>
+                <select id="fuel-unit">
+                  <option value="metric">Metric (km, km/L, Liter)</option>
+                  <option value="imperial">Imperial (miles, MPG, Gallon)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="fuel-currency">Currency</label>
+                <select id="fuel-currency">
+                  <option value="$">USD ($)</option>
+                  <option value="€">EUR (€)</option>
+                  <option value="£">GBP (£)</option>
+                  <option value="₹">INR (₹)</option>
+                  <option value="PKR ">PKR</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="fuel-distance">One-Way Distance</label>
+                <input type="number" id="fuel-distance" min="1" step="1" value="450" required />
+              </div>
+              <div class="form-group">
+                <label for="fuel-eff">Fuel Efficiency (km/L or MPG)</label>
+                <input type="number" id="fuel-eff" min="0.5" step="0.1" value="14" required />
+              </div>
+              <div class="form-group">
+                <label for="fuel-price">Fuel Price (per L or gal)</label>
+                <input type="number" id="fuel-price" min="0" step="0.01" value="1.35" required />
+              </div>
+              <div class="form-group">
+                <label for="fuel-people">Split Between Passengers</label>
+                <input type="number" id="fuel-people" min="1" max="50" step="1" value="2" />
+              </div>
+              <div class="form-group full">
+                <label style="justify-content:flex-start; gap:10px; cursor:pointer;">
+                  <input type="checkbox" id="fuel-roundtrip" style="width:auto;" />
+                  Include return journey (Round Trip)
+                </label>
+              </div>
+            </div>
+            <div class="btn-row">
+              <button type="submit" class="btn btn-primary">Calculate &amp; Save</button>
+            </div>
+            <div id="fuel-error" class="error-msg hidden"></div>
+          </form>
+
+          <div id="fuel-result" class="result-box hidden" aria-live="polite">
+            <div class="result-headline">
+              <div>
+                <div class="result-label">Total Estimated Fuel Cost</div>
+                <div class="result-big" id="fuel-total-cost">—</div>
+              </div>
+              <span class="status-badge status-info" id="fuel-total-dist">—</span>
+            </div>
+            <div class="stats-grid">
+              <div class="stat-item"><span class="k">Fuel Needed</span><span class="v" id="fuel-needed">—</span></div>
+              <div class="stat-item"><span class="k">Cost Per Passenger</span><span class="v" id="fuel-per-person">—</span></div>
+              <div class="stat-item"><span class="k">Cost Per Distance</span><span class="v" id="fuel-per-dist">—</span></div>
+            </div>
+          </div>
+        </section>
+
+        <div data-ad-slot-name="inContent"></div>
+
+        <article class="card">
+          <h2>Formula Used</h2>
+          <div class="formula-box">
+            Fuel Needed = Total Distance ÷ Fuel Efficiency<br />
+            Trip Cost = Fuel Needed × Price per Liter/Gallon
+          </div>
+          <p><strong>Fuel-saving tip:</strong> Keeping steady highway speeds and properly inflated tires can improve mileage by 5–10%.</p>
+        </article>
+      </div>
+
+      <aside class="sidebar">
+        <div data-ad-slot-name="sidebar"></div>
+        <div class="sidebar-card">
+          <h3>Daily Utilities</h3>
+          <ul class="sidebar-links">
+            <li><a href="electricity-bill.html">Electricity Bill <span>→</span></a></li>
+            <li><a href="unit-converter.html">Unit Converter <span>→</span></a></li>
+            <li><a href="tip-split.html">Tip &amp; Bill Split <span>→</span></a></li>
+            <li><a href="index.html">← All 13 Calculators</a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+
+    <div data-ad-slot-name="footerBanner"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>© <span data-current-year>2026</span> Quick Calc Hub. All rights reserved.</span>
+        <span><a href="about.html" style="color:#cbd5e1;">About</a> • <a href="privacy.html" style="color:#cbd5e1;">Privacy</a> • <a href="terms.html" style="color:#cbd5e1;">Terms</a> • <a href="contact.html" style="color:#cbd5e1;">Contact</a></span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

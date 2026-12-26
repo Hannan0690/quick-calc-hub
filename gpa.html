@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GPA / Grade Calculator (4.0 Scale) | Quick Calc Hub</title>
+  <meta name="description" content="Free semester GPA calculator on a 4.0 scale. Add courses, credit hours, and letter grades to calculate your live GPA and academic standing." />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="ads-config.js" defer></script>
+  <script src="common.js" defer></script>
+  <script src="calculators-extra.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">∑</span>
+        <span>Quick Calc Hub<span class="brand-sub">13 Free Everyday Calculators</span></span>
+      </a>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="percentage.html">Percentage</a>
+        <a href="gpa.html" class="active">GPA</a>
+        <a href="bmi.html">BMI</a>
+        <a href="loan-emi.html">Loans</a>
+        <a href="unit-converter.html">Converter</a>
+        <a href="tip-split.html">Tip Split</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb"><a href="index.html">Home</a> / <span>Math &amp; Education</span> / <span>GPA Calculator</span></div>
+    <div class="page-title-block">
+      <h1>GPA / Grade Calculator</h1>
+      <p>Enter your courses, credit hours, and letter grades to calculate your live semester GPA on a standard 4.0 scale.</p>
+    </div>
+
+    <div data-ad-slot-name="headerBanner"></div>
+
+    <div class="page-layout">
+      <div>
+        <section class="card">
+          <p style="font-size:0.86rem; color:var(--text-light); margin-bottom:10px;">
+            Columns: <strong>Course Name</strong> | <strong>Credits</strong> | <strong>Grade</strong>
+          </p>
+          <div id="gpa-list"></div>
+
+          <div class="btn-row">
+            <button type="button" id="gpa-add-btn" class="btn btn-secondary">+ Add Course</button>
+            <button type="button" id="gpa-calc-btn" class="btn btn-primary">Calculate &amp; Save GPA</button>
+          </div>
+
+          <div id="gpa-result" class="result-box hidden" aria-live="polite">
+            <div class="result-headline">
+              <div>
+                <div class="result-label">Semester GPA (4.0 Scale)</div>
+                <div class="result-big" id="gpa-value">—</div>
+              </div>
+              <span class="status-badge status-good" id="gpa-standing">—</span>
+            </div>
+            <div class="stats-grid">
+              <div class="stat-item"><span class="k">Total Credits</span><span class="v" id="gpa-credits-out">—</span></div>
+              <div class="stat-item"><span class="k">Quality Points</span><span class="v" id="gpa-points-out">—</span></div>
+              <div class="stat-item"><span class="k">Courses Counted</span><span class="v" id="gpa-courses-out">—</span></div>
+            </div>
+          </div>
+        </section>
+
+        <div data-ad-slot-name="inContent"></div>
+
+        <article class="card">
+          <h2>How GPA Is Calculated</h2>
+          <p>Each letter grade corresponds to a point value on the 4.0 scale (<code>A = 4.0</code>, <code>B = 3.0</code>, <code>C = 2.0</code>, <code>D = 1.0</code>, <code>F = 0.0</code>). Multiply each course's grade points by its credit hours, sum them up, and divide by total credit hours.</p>
+          <div class="formula-box">GPA = Σ (Grade Points × Credit Hours) ÷ Σ Credit Hours</div>
+        </article>
+      </div>
+
+      <aside class="sidebar">
+        <div data-ad-slot-name="sidebar"></div>
+        <div class="sidebar-card">
+          <h3>Math &amp; Education</h3>
+          <ul class="sidebar-links">
+            <li><a href="percentage.html">Percentage Calculator <span>→</span></a></li>
+            <li><a href="unit-converter.html">Unit Converter <span>→</span></a></li>
+            <li><a href="index.html">← All 13 Calculators</a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+
+    <div data-ad-slot-name="footerBanner"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>© <span data-current-year>2026</span> Quick Calc Hub. All rights reserved.</span>
+        <span><a href="about.html" style="color:#cbd5e1;">About</a> • <a href="privacy.html" style="color:#cbd5e1;">Privacy</a> • <a href="terms.html" style="color:#cbd5e1;">Terms</a> • <a href="contact.html" style="color:#cbd5e1;">Contact</a></span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

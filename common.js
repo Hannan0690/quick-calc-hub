@@ -358,31 +358,62 @@
 
   function initHomeSearchAndFilters() {
     const input = document.getElementById("calc-search");
+    const catCards = Array.from(document.querySelectorAll(".category-grid .cat-card"));
     const pills = Array.from(document.querySelectorAll(".filter-pills .pill-btn"));
     const cards = Array.from(document.querySelectorAll("#calc-grid .calc-card"));
     const empty = document.getElementById("search-empty");
+    const bannerTitle = document.getElementById("active-cat-title");
+    const showAllBtn = document.getElementById("show-all-cats-btn");
+    const toolsSection = document.getElementById("tools-list-section");
     if (!cards.length) return;
+
+    const catLabels = {
+      all: "All Calculators (13 Tools)",
+      finance: "Finance & Money Calculators",
+      health: "Health & Fitness Calculators",
+      math: "Math & Education Calculators",
+      date: "Date & Time Calculators",
+      utilities: "Daily Utility Calculators"
+    };
 
     let activeCat = "all";
 
-    function applyFilter() {
+    function applyFilter(scrollToTools = false) {
       const q = input ? input.value.trim().toLowerCase() : "";
       let visible = 0;
       cards.forEach((card) => {
         const cat = (card.getAttribute("data-category") || "").toLowerCase();
         const text = card.textContent.toLowerCase();
-        const matchCat = activeCat === "all" || cat === activeCat;
+        const matchCat = q ? true : (activeCat === "all" || cat === activeCat);
         const matchText = !q || text.includes(q);
         const show = matchCat && matchText;
         card.style.display = show ? "" : "none";
         if (show) visible++;
       });
+
+      catCards.forEach((c) => {
+        c.classList.toggle("active", !q && (c.getAttribute("data-filter") || "").toLowerCase() === activeCat);
+      });
+      pills.forEach((p) => {
+        p.classList.toggle("active", !q && (p.getAttribute("data-filter") || "").toLowerCase() === activeCat);
+      });
+
+      if (bannerTitle) {
+        bannerTitle.textContent = q
+          ? `Search results for "${input.value.trim()}" (${visible})`
+          : (catLabels[activeCat] || "All Calculators");
+      }
+      if (showAllBtn) {
+        showAllBtn.style.display = activeCat !== "all" || q ? "inline-flex" : "none";
+      }
       if (empty) empty.style.display = visible === 0 ? "block" : "none";
+      if (scrollToTools && toolsSection) {
+        toolsSection.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
     }
 
     if (input) {
-      input.addEventListener("input", applyFilter);
-      // "/" shortcut focuses search
+      input.addEventListener("input", () => applyFilter(false));
       document.addEventListener("keydown", (e) => {
         if (e.key === "/" && !/INPUT|TEXTAREA|SELECT/.test((document.activeElement || {}).tagName)) {
           e.preventDefault();
@@ -391,13 +422,31 @@
       });
     }
 
-    pills.forEach((pill) => {
-      pill.addEventListener("click", () => {
-        activeCat = (pill.getAttribute("data-filter") || "all").toLowerCase();
-        pills.forEach((p) => p.classList.toggle("active", p === pill));
-        applyFilter();
+    catCards.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (input) input.value = "";
+        activeCat = (btn.getAttribute("data-filter") || "all").toLowerCase();
+        applyFilter(true);
       });
     });
+
+    pills.forEach((pill) => {
+      pill.addEventListener("click", () => {
+        if (input) input.value = "";
+        activeCat = (pill.getAttribute("data-filter") || "all").toLowerCase();
+        applyFilter(false);
+      });
+    });
+
+    if (showAllBtn) {
+      showAllBtn.addEventListener("click", () => {
+        if (input) input.value = "";
+        activeCat = "all";
+        applyFilter(false);
+      });
+    }
+
+    applyFilter(false);
   }
 
   document.addEventListener("DOMContentLoaded", () => {

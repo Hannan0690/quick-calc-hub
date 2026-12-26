@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Quick Calc Hub — Free Online Calculators for BMI, Loans, Salary &amp; More</title>
-  <meta name="description" content="Free, fast, and accurate online calculators for BMI, age, percentages, loan EMI, salary &amp; tax, and electricity bills. No sign-up required." />
+  <title>Quick Calc Hub — 13 Free Online Calculators by Category</title>
+  <meta name="description" content="Free, fast, and accurate online calculators organized by category: Finance, Health, Math &amp; Education, Date &amp; Time, and Daily Utilities. No sign-up required." />
   <meta property="og:title" content="Quick Calc Hub — All-in-One Free Online Calculators" />
-  <meta property="og:description" content="Instant, mobile-friendly calculators for everyday health, math, finance, and utility planning." />
+  <meta property="og:description" content="Choose a category and use 13 instant, mobile-friendly calculators with live charts, dark mode, and saved local history." />
   <meta property="og:type" content="website" />
   <link rel="stylesheet" href="styles.css" />
   <script src="ads-config.js" defer></script>
@@ -19,17 +19,17 @@
         <span class="brand-mark">∑</span>
         <span>
           Quick Calc Hub
-          <span class="brand-sub">Free Everyday Calculators</span>
+          <span class="brand-sub">13 Free Everyday Calculators</span>
         </span>
       </a>
       <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
       <nav class="nav-links" aria-label="Main navigation">
         <a href="index.html" class="active">Home</a>
+        <a href="loan-emi.html">Loans</a>
+        <a href="compound-interest.html">Savings</a>
         <a href="bmi.html">BMI</a>
-        <a href="age.html">Age</a>
-        <a href="percentage.html">Percentage</a>
-        <a href="loan-emi.html">Loan &amp; EMI</a>
-        <a href="salary-tax.html">Salary &amp; Tax</a>
+        <a href="calorie-bmr.html">Calories</a>
+        <a href="unit-converter.html">Converter</a>
         <a href="electricity-bill.html">Electricity</a>
       </nav>
     </div>
@@ -37,28 +37,70 @@
 
   <section class="hero">
     <div class="container">
-      <span class="hero-badge">100% Free • No Sign-Up • Instant Results</span>
+      <span class="hero-badge">13 Free Tools • Organized by Category • Instant Results</span>
       <h1>All-in-One <span class="hero-gradient-text">Free Online Calculators</span></h1>
-      <p>Fast, accurate, mobile-friendly tools for health, dates, percentages, loans, take-home salary, and home electricity bills — all in one clean hub.</p>
+      <p>Start by choosing a category below or search for any tool — from loans, savings, and mortgages to BMI, calories, GPA, fuel cost, and unit conversions.</p>
       <div class="hero-search">
         <span class="hero-search-icon" aria-hidden="true">⌕</span>
-        <input type="text" id="calc-search" placeholder="Search calculators (e.g., BMI, EMI, discount, tax, kWh)..." aria-label="Search calculators" />
+        <input type="text" id="calc-search" placeholder="Search 13 calculators (e.g., mortgage, BMI, GPA, tip, kWh, unit)..." aria-label="Search calculators" />
         <span class="search-kbd" title="Press / to search">/</span>
       </div>
       <div class="hero-stats">
-        <span>⚡ Instant Live Results</span>
+        <span>⚡ 13 Interactive Tools</span>
         <span>🌙 Dark &amp; Light Mode</span>
-        <span>🕒 Auto-Saved Local History</span>
+        <span>🕒 Auto-Saved History</span>
         <span>🔒 100% Private</span>
       </div>
     </div>
   </section>
 
   <main class="container">
-    <!-- Top Responsive Ad Slot -->
     <div data-ad-slot-name="headerBanner"></div>
 
-    <section class="section" id="recent-history-section" style="display:none; padding-bottom:0;">
+    <!-- Step 1: Choose a Category -->
+    <section class="section" style="padding-bottom:10px;">
+      <div class="section-header">
+        <div>
+          <h2>1. Choose a Category</h2>
+          <p>Tap any category card to see only the calculators you need.</p>
+        </div>
+      </div>
+
+      <div class="category-grid" role="tablist" aria-label="Calculator categories">
+        <button type="button" class="cat-card" data-filter="finance">
+          <span class="cat-card-icon" aria-hidden="true">💰</span>
+          <span class="cat-card-title">Finance &amp; Money</span>
+          <span class="cat-card-meta">4 tools • Loans, Salary, Savings, Mortgage</span>
+        </button>
+
+        <button type="button" class="cat-card" data-filter="health">
+          <span class="cat-card-icon" aria-hidden="true">❤️</span>
+          <span class="cat-card-title">Health &amp; Fitness</span>
+          <span class="cat-card-meta">2 tools • BMI, Calorie &amp; BMR</span>
+        </button>
+
+        <button type="button" class="cat-card" data-filter="math">
+          <span class="cat-card-icon" aria-hidden="true">🎓</span>
+          <span class="cat-card-title">Math &amp; Education</span>
+          <span class="cat-card-meta">2 tools • Percentage, GPA / Grade</span>
+        </button>
+
+        <button type="button" class="cat-card" data-filter="date">
+          <span class="cat-card-icon" aria-hidden="true">📅</span>
+          <span class="cat-card-title">Date &amp; Time</span>
+          <span class="cat-card-meta">1 tool • Exact Age &amp; Milestones</span>
+        </button>
+
+        <button type="button" class="cat-card" data-filter="utilities">
+          <span class="cat-card-icon" aria-hidden="true">⚡</span>
+          <span class="cat-card-title">Daily Utilities</span>
+          <span class="cat-card-meta">4 tools • Electricity, Fuel, Units, Tip Split</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Optional Recent History Strip -->
+    <section class="section" id="recent-history-section" style="display:none; padding-top:8px; padding-bottom:0;">
       <div class="section-header">
         <div>
           <h2>Your Recent Calculations</h2>
@@ -68,51 +110,44 @@
       <div class="recent-grid" id="recent-history-grid"></div>
     </section>
 
-    <section class="section">
-      <div class="section-header">
+    <!-- Step 2: Pick a Calculator -->
+    <section class="section" id="tools-list-section" style="padding-top:16px;">
+      <div class="active-cat-banner">
         <div>
-          <h2>Popular Calculators</h2>
-          <p>Choose a tool below to calculate instantly with visual charts &amp; breakdowns.</p>
+          <strong id="active-cat-title">All Calculators (13 Tools)</strong>
+          <span style="display:block; font-size:0.82rem; color:var(--text-light);">Click any card to open the calculator with live charts, copy &amp; print buttons.</span>
         </div>
+        <button type="button" class="btn btn-secondary btn-sm" id="show-all-cats-btn" style="display:none;">← Show All Categories (13)</button>
       </div>
 
-      <div class="filter-pills" role="tablist" aria-label="Filter calculators by category">
-        <button type="button" class="pill-btn active" data-filter="all">All Tools</button>
-        <button type="button" class="pill-btn" data-filter="health">Health</button>
-        <button type="button" class="pill-btn" data-filter="date">Date &amp; Time</button>
-        <button type="button" class="pill-btn" data-filter="math">Math</button>
-        <button type="button" class="pill-btn" data-filter="finance">Finance</button>
-        <button type="button" class="pill-btn" data-filter="utilities">Utilities</button>
+      <div class="filter-pills" role="tablist" aria-label="Quick category filter">
+        <button type="button" class="pill-btn active" data-filter="all">All (13)</button>
+        <button type="button" class="pill-btn" data-filter="finance">Finance (4)</button>
+        <button type="button" class="pill-btn" data-filter="health">Health (2)</button>
+        <button type="button" class="pill-btn" data-filter="math">Math &amp; Edu (2)</button>
+        <button type="button" class="pill-btn" data-filter="date">Date &amp; Time (1)</button>
+        <button type="button" class="pill-btn" data-filter="utilities">Utilities (4)</button>
       </div>
 
       <div class="calc-grid" id="calc-grid">
-        <a class="calc-card" href="bmi.html" data-category="health">
+        <!-- FINANCE (4) -->
+        <a class="calc-card" href="compound-interest.html" data-category="finance">
           <div class="calc-card-top">
-            <div class="calc-icon" aria-hidden="true">⚖</div>
-            <span class="calc-tag">Health</span>
+            <div class="calc-icon" aria-hidden="true">📈</div>
+            <span class="calc-tag">Finance</span>
           </div>
-          <h3>BMI Calculator</h3>
-          <p>Calculate your Body Mass Index in metric (kg/cm) or imperial (lb/ft-in) units, view your category, and see your healthy weight range.</p>
+          <h3>Compound Interest Calculator</h3>
+          <p>See how savings and investments grow over time with monthly contributions, live sliders, donut chart, and yearly table.</p>
           <span class="calc-cta">Open calculator →</span>
         </a>
 
-        <a class="calc-card" href="age.html" data-category="date">
+        <a class="calc-card" href="mortgage.html" data-category="finance">
           <div class="calc-card-top">
-            <div class="calc-icon" aria-hidden="true">📅</div>
-            <span class="calc-tag">Date &amp; Time</span>
+            <div class="calc-icon" aria-hidden="true">🏠</div>
+            <span class="calc-tag">Finance</span>
           </div>
-          <h3>Age Calculator</h3>
-          <p>Find your exact age in years, months, and days, total weeks and hours lived, day of birth, and countdown to your next birthday.</p>
-          <span class="calc-cta">Open calculator →</span>
-        </a>
-
-        <a class="calc-card" href="percentage.html" data-category="math">
-          <div class="calc-card-top">
-            <div class="calc-icon" aria-hidden="true">%</div>
-            <span class="calc-tag">Math</span>
-          </div>
-          <h3>Percentage Calculator</h3>
-          <p>Solve X% of Y, find what percent one number is of another, calculate percentage increase/decrease, and compute shopping discounts.</p>
+          <h3>Mortgage Calculator</h3>
+          <p>Calculate monthly home payments including principal, interest, property tax, home insurance, and HOA fees.</p>
           <span class="calc-cta">Open calculator →</span>
         </a>
 
@@ -122,37 +157,120 @@
             <span class="calc-tag">Finance</span>
           </div>
           <h3>Loan &amp; EMI Calculator</h3>
-          <p>Estimate monthly EMI, total interest, and total repayment for home, car, or personal loans with a yearly amortization table.</p>
+          <p>Estimate monthly EMI, total interest, extra-payment payoff savings, and full yearly amortization schedule.</p>
           <span class="calc-cta">Open calculator →</span>
         </a>
 
         <a class="calc-card" href="salary-tax.html" data-category="finance">
           <div class="calc-card-top">
             <div class="calc-icon" aria-hidden="true">💼</div>
-            <span class="calc-tag">Income</span>
+            <span class="calc-tag">Finance</span>
           </div>
           <h3>Salary &amp; Tax Calculator</h3>
-          <p>Convert gross salary into monthly and annual take-home pay using progressive tax brackets or a custom effective tax rate.</p>
+          <p>Convert gross salary into take-home pay with donut chart and annual, monthly, bi-weekly, weekly, and hourly breakdown.</p>
           <span class="calc-cta">Open calculator →</span>
         </a>
 
+        <!-- HEALTH (2) -->
+        <a class="calc-card" href="bmi.html" data-category="health">
+          <div class="calc-card-top">
+            <div class="calc-icon" aria-hidden="true">⚖</div>
+            <span class="calc-tag">Health</span>
+          </div>
+          <h3>BMI Calculator</h3>
+          <p>Calculate Body Mass Index with live weight/height sliders in metric or imperial units and see your healthy range.</p>
+          <span class="calc-cta">Open calculator →</span>
+        </a>
+
+        <a class="calc-card" href="calorie-bmr.html" data-category="health">
+          <div class="calc-card-top">
+            <div class="calc-icon" aria-hidden="true">🔥</div>
+            <span class="calc-tag">Health</span>
+          </div>
+          <h3>Calorie &amp; BMR Calculator</h3>
+          <p>Find daily maintenance calories (TDEE), Basal Metabolic Rate, weight-loss/gain targets, and balanced macro grams.</p>
+          <span class="calc-cta">Open calculator →</span>
+        </a>
+
+        <!-- MATH & EDUCATION (2) -->
+        <a class="calc-card" href="percentage.html" data-category="math">
+          <div class="calc-card-top">
+            <div class="calc-icon" aria-hidden="true">%</div>
+            <span class="calc-tag">Math &amp; Edu</span>
+          </div>
+          <h3>Percentage Calculator</h3>
+          <p>Solve X% of Y, ratio percentage, percentage increase/decrease, and shopping discounts with optional sales tax.</p>
+          <span class="calc-cta">Open calculator →</span>
+        </a>
+
+        <a class="calc-card" href="gpa.html" data-category="math">
+          <div class="calc-card-top">
+            <div class="calc-icon" aria-hidden="true">🎓</div>
+            <span class="calc-tag">Math &amp; Edu</span>
+          </div>
+          <h3>GPA / Grade Calculator</h3>
+          <p>Add courses, credit hours, and letter grades to calculate your live semester GPA on a 4.0 scale with honors badge.</p>
+          <span class="calc-cta">Open calculator →</span>
+        </a>
+
+        <!-- DATE & TIME (1) -->
+        <a class="calc-card" href="age.html" data-category="date">
+          <div class="calc-card-top">
+            <div class="calc-icon" aria-hidden="true">📅</div>
+            <span class="calc-tag">Date &amp; Time</span>
+          </div>
+          <h3>Age Calculator</h3>
+          <p>Exact age in years, months, and days, live ticking seconds counter, birthday countdown, and 10,000th day milestone.</p>
+          <span class="calc-cta">Open calculator →</span>
+        </a>
+
+        <!-- DAILY UTILITIES (4) -->
         <a class="calc-card" href="electricity-bill.html" data-category="utilities">
           <div class="calc-card-top">
             <div class="calc-icon" aria-hidden="true">⚡</div>
             <span class="calc-tag">Utilities</span>
           </div>
           <h3>Electricity Bill Calculator</h3>
-          <p>Calculate monthly power costs from kWh meter units or estimate usage appliance by appliance (AC, fan, fridge, LED lights, and more).</p>
+          <p>Calculate power costs from kWh meter units or use appliance presets with a live cost-ranking bar chart.</p>
+          <span class="calc-cta">Open calculator →</span>
+        </a>
+
+        <a class="calc-card" href="fuel-cost.html" data-category="utilities">
+          <div class="calc-card-top">
+            <div class="calc-icon" aria-hidden="true">⛽</div>
+            <span class="calc-tag">Utilities</span>
+          </div>
+          <h3>Fuel Cost &amp; Trip Calculator</h3>
+          <p>Estimate fuel needed, total road trip cost, round-trip pricing, and split per passenger in metric or imperial units.</p>
+          <span class="calc-cta">Open calculator →</span>
+        </a>
+
+        <a class="calc-card" href="unit-converter.html" data-category="utilities">
+          <div class="calc-card-top">
+            <div class="calc-icon" aria-hidden="true">⇄</div>
+            <span class="calc-tag">Utilities</span>
+          </div>
+          <h3>Unit Converter</h3>
+          <p>Instant live conversion for length, weight, temperature, speed, area, and data storage with one-click swap.</p>
+          <span class="calc-cta">Open calculator →</span>
+        </a>
+
+        <a class="calc-card" href="tip-split.html" data-category="utilities">
+          <div class="calc-card-top">
+            <div class="calc-icon" aria-hidden="true">🧾</div>
+            <span class="calc-tag">Utilities</span>
+          </div>
+          <h3>Tip &amp; Bill Split Calculator</h3>
+          <p>Split restaurant bills effortlessly with quick tip buttons (10%–25%), slider control, and exact per-person totals.</p>
           <span class="calc-cta">Open calculator →</span>
         </a>
       </div>
 
       <p id="search-empty" style="display:none; text-align:center; color:var(--text-muted); margin-top:24px;">
-        No matching calculator found. Try searching for "BMI", "loan", "salary", "percentage", "age", or "electricity".
+        No matching calculator found. Try searching for "loan", "mortgage", "savings", "calorie", "GPA", "fuel", "unit", or "tip".
       </p>
     </section>
 
-    <!-- In-Content Ad Slot -->
     <div data-ad-slot-name="inContent"></div>
 
     <section class="section">
@@ -164,41 +282,24 @@
       </div>
       <div class="features-grid">
         <div class="feature-box">
+          <h3>Category-First Design</h3>
+          <p>Organized into 5 clear categories so visitors find the right calculator in two clicks.</p>
+        </div>
+        <div class="feature-box">
           <h3>Private by Default</h3>
-          <p>All calculations run directly in your browser. We never upload your salary, health, or loan inputs to a server.</p>
+          <p>All calculations and saved history stay strictly inside your browser — nothing is uploaded.</p>
         </div>
         <div class="feature-box">
-          <h3>Clear Explanations</h3>
-          <p>Every tool includes formulas, worked examples, and FAQs so you understand the numbers behind the answer.</p>
+          <h3>Visual Charts &amp; Guides</h3>
+          <p>Interactive sliders, donut/bar charts, formulas, and FAQs help you understand every number.</p>
         </div>
         <div class="feature-box">
-          <h3>Multi-Currency Ready</h3>
-          <p>Finance and utility calculators support USD, EUR, GBP, INR, and PKR so you can plan wherever you live.</p>
-        </div>
-        <div class="feature-box">
-          <h3>Mobile-Friendly</h3>
-          <p>Designed to load fast and work comfortably on phones, tablets, and desktop screens with zero clutter.</p>
+          <h3>Multi-Currency &amp; Dark Mode</h3>
+          <p>Supports USD, EUR, GBP, INR, and PKR, with a built-in dark/light mode toggle.</p>
         </div>
       </div>
     </section>
 
-    <section class="card">
-      <h2>Frequently Asked Questions</h2>
-      <details class="faq-item">
-        <summary>Are all calculators on Quick Calc Hub free to use?</summary>
-        <p>Yes. Every calculator on this website is completely free with no account registration or usage limits. The site is supported by non-intrusive display advertising.</p>
-      </details>
-      <details class="faq-item">
-        <summary>How accurate are the financial and tax estimates?</summary>
-        <p>All formulas follow standard mathematical definitions (such as standard reducing-balance EMI and WHO BMI thresholds). Tax brackets and utility tariffs vary by country, so treat salary and bill outputs as planning estimates and verify with official local rates when needed.</p>
-      </details>
-      <details class="faq-item">
-        <summary>Do you save the numbers I enter?</summary>
-        <p>No. Calculations happen strictly inside your web browser using JavaScript, and your inputs are not stored or sent to any backend database.</p>
-      </details>
-    </section>
-
-    <!-- Footer Responsive Ad Slot -->
     <div data-ad-slot-name="footerBanner"></div>
   </main>
 
@@ -207,17 +308,17 @@
       <div class="footer-grid">
         <div>
           <h4>Quick Calc Hub</h4>
-          <p>Free, reliable online calculators for health, math, personal finance, and household utility bills. Designed to give fast answers with clear explanations.</p>
+          <p>13 free, reliable online calculators organized by category — Finance, Health, Math &amp; Education, Date &amp; Time, and Daily Utilities.</p>
         </div>
         <div>
-          <h4>Calculators</h4>
+          <h4>Popular Tools</h4>
           <ul class="footer-links">
-            <li><a href="bmi.html">BMI Calculator</a></li>
-            <li><a href="age.html">Age Calculator</a></li>
-            <li><a href="percentage.html">Percentage Calculator</a></li>
-            <li><a href="loan-emi.html">Loan &amp; EMI Calculator</a></li>
-            <li><a href="salary-tax.html">Salary &amp; Tax Calculator</a></li>
-            <li><a href="electricity-bill.html">Electricity Bill Calculator</a></li>
+            <li><a href="compound-interest.html">Compound Interest</a></li>
+            <li><a href="mortgage.html">Mortgage Calculator</a></li>
+            <li><a href="loan-emi.html">Loan &amp; EMI</a></li>
+            <li><a href="calorie-bmr.html">Calorie &amp; BMR</a></li>
+            <li><a href="gpa.html">GPA Calculator</a></li>
+            <li><a href="unit-converter.html">Unit Converter</a></li>
           </ul>
         </div>
         <div>
