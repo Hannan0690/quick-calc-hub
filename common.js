@@ -280,10 +280,18 @@
           ? "ad-footer"
           : "ad-header";
 
+      const isRealSlot = /^\d{6,}$/.test(slotId) && !/^000000/.test(slotId);
+
+      if (isLive && !isRealSlot) {
+        // Keep Auto Ads active without displaying placeholder boxes during Google review
+        node.style.display = "none";
+        return;
+      }
+
       node.classList.add("ad-wrapper");
       node.innerHTML = `<span class="ad-label">Advertisement</span>`;
 
-      if (isLive && /^\d{6,}$/.test(slotId)) {
+      if (isLive && isRealSlot) {
         const ins = document.createElement("ins");
         ins.className = "adsbygoogle";
         ins.style.display = "block";

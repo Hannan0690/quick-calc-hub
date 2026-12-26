@@ -13,8 +13,8 @@
  * 4. Also update `ads.txt` in the root folder with your pub ID.
  */
 window.ADSENSE_CONFIG = {
-  enabled: false,
-  clientId: "ca-pub-XXXXXXXXXXXXXXXX",
+  enabled: true,
+  clientId: "ca-pub-5548069441235911",
   siteUrl: "https://easycalctools.site",
   contactEmail: "hello@easycalctools.site",
   siteName: "Quick Calc Hub",
