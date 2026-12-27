@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-# Update the domain below to match your live website
 Sitemap: https://easycalctools.site/sitemap.xml
