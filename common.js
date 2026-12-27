@@ -30,6 +30,29 @@
 
   applyTheme(getPreferredTheme());
 
+  // Inject crisp brand favicon & header logo mark on every page
+  function ensureBrandLogo() {
+    if (!document.querySelector('link[rel="icon"]')) {
+      const icon = document.createElement("link");
+      icon.rel = "icon";
+      icon.type = "image/svg+xml";
+      icon.href = "favicon.svg";
+      document.head.appendChild(icon);
+    }
+    if (!document.querySelector('link[rel="apple-touch-icon"]')) {
+      const apple = document.createElement("link");
+      apple.rel = "apple-touch-icon";
+      apple.href = "favicon.svg";
+      document.head.appendChild(apple);
+    }
+    document.querySelectorAll(".brand-mark").forEach((el) => {
+      el.innerHTML = `<img src="favicon.svg" alt="Quick Calc Hub" style="width:100%;height:100%;border-radius:inherit;" />`;
+      el.style.background = "none";
+      el.style.padding = "0";
+      el.style.overflow = "hidden";
+    });
+  }
+
   // History helpers
   function loadHistory() {
     try {
@@ -458,6 +481,7 @@
   }
 
   document.addEventListener("DOMContentLoaded", () => {
+    ensureBrandLogo();
     loadAdSenseScript();
     renderAdSlots();
     initHeaderToggle();
